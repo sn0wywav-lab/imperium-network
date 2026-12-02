@@ -41,15 +41,8 @@ a { color: var(--text); text-underline-offset: 3px; }
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid #17191b;
 	background: radial-gradient(1100px 380px at 50% -140px, rgba(227,35,44,.30), transparent 70%), linear-gradient(#1a1c1f, var(--bg)); }
 .hero-in { max-width: 1080px; margin: 0 auto; padding: 54px 20px 44px; text-align: center; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 700; font-size: 12.5px; letter-spacing: .06em;
-	text-transform: uppercase; color: #bff0c3; background: rgba(60,176,67,.14); border: 1px solid rgba(60,176,67,.45); padding: 5px 12px; border-radius: 999px; }
-.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(60,176,67,.6); animation: pulse 2s infinite; }
-.pill.closed { color: #ffd0d2; background: rgba(227,35,44,.14); border-color: rgba(227,35,44,.5); }
-.pill.closed i { background: var(--accent); animation: none; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(60,176,67,0); } 100% { box-shadow: 0 0 0 0 rgba(60,176,67,0); } }
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: .95; letter-spacing: .02em; margin: 16px 0 10px; color: var(--text); }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: .95; letter-spacing: .02em; margin: 0; color: var(--text); }
 .hero h1 b { font-weight: 400; color: var(--accent); }
-.hero p { margin: 0 auto; max-width: 560px; color: var(--soft); font-size: 16px; }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
 .facts li { font-family: var(--ui); font-size: 13.5px; font-weight: 600; color: var(--soft); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 7px 14px; border-radius: 6px; }
 .facts b { color: var(--text); }
@@ -191,9 +184,7 @@ footer a { color: var(--muted); }
 
 <section class="hero">
 	<div class="hero-in">
-		<span class="pill" id="pill"><i></i><span id="pillText">Applications open</span></span>
 		<h1>Join the <b>staff team</b></h1>
-		<p>Imperium Network is looking for Trial Moderators: people who are on often, stay calm, and care more about the server than about having powers.</p>
 		<ul class="facts">
 			<li>Role: <b>Trial Moderator</b></li>
 			<li>Takes about <b>10 minutes</b></li>
@@ -380,7 +371,6 @@ footer a { color: var(--muted); }
 
 	if (!APPLICATIONS_OPEN) {
 		form.hidden = true; $('head').hidden = true; $('bar2').hidden = true; $('closed').hidden = false;
-		$('pill').classList.add('closed'); $('pillText').textContent = 'Applications closed';
 		return;
 	}
 
