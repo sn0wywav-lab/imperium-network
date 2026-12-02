@@ -2,49 +2,170 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Staff Applications - Imperium Network</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Applications - Imperium Network</title>
 <meta name="description" content="Apply to become a Trial Moderator on Imperium Network, a Garry's Mod Sandbox PvP and build server.">
+<meta name="theme-color" content="#131515">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-/* Same look as index.html (the EPN store's "Mercury" layout): dark bar, centred header box, cards. */
+/* Imperium Network staff application. Same palette as index.html (EPN "Mercury": dark bar, red accent, Bebas headings).
+   The form on this page sends its answers straight to the Google Form built by staff/staff_form_setup.gs. */
 :root {
-	--bg: #202225; --bar: #131515; --card: #2c2f33; --text: #fefefe; --muted: #9a9ca0; --head: #c7c7c7;
-	--accent: #e3232c; --green: #3cb043;
+	--bg: #202225; --bar: #131515; --card: #2c2f33; --card-2: #25282c; --line: #3a3e44; --line-2: #4a4f57;
+	--text: #fefefe; --soft: #dcdde0; --muted: #9a9ca0; --head: #c7c7c7;
+	--accent: #e3232c; --accent-hi: #f2444c; --green: #3cb043; --amber: #f2c230;
 	--display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
 	--ui: "Open Sans", "Segoe UI", Arial, sans-serif;
 	--body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 14px; line-height: 1.55; }
-a { color: var(--text); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.bar { background: var(--bar); position: sticky; top: 0; z-index: 5; }
-.bar-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px 16px; flex-wrap: wrap; }
-.logo { width: 52px; height: 52px; background: var(--card); display: grid; place-items: center; }
-.logo svg { width: 38px; height: 38px; }
-.menu { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--ui); font-weight: 600; font-size: 15px; }
-.menu a { text-decoration: none; color: var(--muted); }
-.menu a:hover, .menu a[aria-current] { color: var(--text); }
-main { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; padding: 46px 16px 70px; }
-.splash { background: var(--card); align-self: center; text-align: center; padding: 14px 40px 18px; width: min(100%, 450px); }
-.splash h1 { font-family: var(--display); font-weight: 400; color: var(--head); margin: 8px 0 0; font-size: 34px; line-height: 1.1; letter-spacing: .02em; }
-.splash .status { margin: 6px 0 0; font-family: var(--ui); font-size: 13px; color: var(--muted); }
-.splash .status b { color: var(--green); font-weight: 600; }
-.wide { background: var(--card); border-radius: 3px; padding: 20px 22px; }
-.wide h2 { font-family: var(--display); font-weight: 400; color: var(--head); font-size: 24px; letter-spacing: .03em; margin: 0 0 10px; }
-.wide ul, .wide ol { margin: 0; padding-left: 24px; display: grid; gap: 7px; color: #e8e8e8; }
-.wide li::marker { color: var(--accent); font-family: var(--ui); font-weight: 700; }
-.wide p { margin: 10px 0 0; color: #e8e8e8; }
-.note { color: var(--muted); font-size: 13px; }
-.form { background: var(--card); border-radius: 3px; padding: 6px; }
-.form iframe { display: block; width: 100%; height: 1900px; border: 0; background: #fff; border-radius: 2px; }
-.form .fallback { padding: 14px 16px; margin: 0; }
-footer { text-align: center; color: var(--muted); font-size: 12.5px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; border-radius: 3px; }
+
+/* top bar (as on the home page) */
+.bar { background: var(--bar); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #000; }
+.bar-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px 20px; flex-wrap: wrap; }
+.logo { width: 46px; height: 46px; background: var(--card); display: grid; place-items: center; border-radius: 3px; flex: none; }
+.logo svg { width: 34px; height: 34px; }
+.menu { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--ui); font-weight: 600; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--muted); padding: 4px 0; }
+.menu a:hover { color: var(--text); }
+.menu a[aria-current] { color: var(--text); box-shadow: 0 2px 0 var(--accent); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid #17191b;
+	background: radial-gradient(1100px 380px at 50% -140px, rgba(227,35,44,.30), transparent 70%), linear-gradient(#1a1c1f, var(--bg)); }
+.hero-in { max-width: 1080px; margin: 0 auto; padding: 54px 20px 44px; text-align: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 700; font-size: 12.5px; letter-spacing: .06em;
+	text-transform: uppercase; color: #bff0c3; background: rgba(60,176,67,.14); border: 1px solid rgba(60,176,67,.45); padding: 5px 12px; border-radius: 999px; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(60,176,67,.6); animation: pulse 2s infinite; }
+.pill.closed { color: #ffd0d2; background: rgba(227,35,44,.14); border-color: rgba(227,35,44,.5); }
+.pill.closed i { background: var(--accent); animation: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(60,176,67,0); } 100% { box-shadow: 0 0 0 0 rgba(60,176,67,0); } }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: .95; letter-spacing: .02em; margin: 16px 0 10px; color: var(--text); }
+.hero h1 b { font-weight: 400; color: var(--accent); }
+.hero p { margin: 0 auto; max-width: 560px; color: var(--soft); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.facts li { font-family: var(--ui); font-size: 13.5px; font-weight: 600; color: var(--soft); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 7px 14px; border-radius: 6px; }
+.facts b { color: var(--text); }
+
+/* layout */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 34px 20px 80px; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 26px; align-items: start; }
+@media (max-width: 880px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+.side { display: grid; gap: 18px; position: sticky; top: 86px; }
+@media (max-width: 880px) { .side { position: static; } }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 22px; }
+.box h2 { font-family: var(--display); font-weight: 400; font-size: 25px; letter-spacing: .04em; color: var(--head); margin: 0 0 12px; }
+.reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.reqs li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; color: var(--soft); font-size: 14px; }
+.reqs svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.reqs b { color: var(--text); }
+.steps-how { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
+.steps-how li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: var(--soft); font-size: 14px; }
+.steps-how li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--ui); font-weight: 700; font-size: 13px; color: var(--text); background: var(--card-2); border: 1px solid var(--line-2); }
+.small { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+/* form card */
+.app { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; scroll-margin-top: 80px; }
+.app-head { padding: 20px 24px 0; }
+.app-head[hidden], .bar2[hidden] { display: none; }
+.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; }
+.stepper li { position: relative; text-align: center; font-family: var(--ui); font-size: 12.5px; font-weight: 600; color: var(--muted); padding-top: 38px; }
+.stepper li::before { content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+	background: var(--card-2); border: 2px solid var(--line-2); color: var(--muted); font-weight: 700; font-size: 13px; z-index: 1; transition: background .2s, border-color .2s, color .2s; }
+.stepper li::after { content: ""; position: absolute; top: 14px; left: -50%; width: 100%; height: 2px; background: var(--line-2); }
+.stepper li:first-child::after { display: none; }
+.stepper li.on { color: var(--text); }
+.stepper li.on::before { border-color: var(--accent); background: var(--accent); color: #fff; }
+.stepper li.done { color: var(--soft); }
+.stepper li.done::before { content: "\2713"; border-color: var(--green); background: var(--green); color: #fff; }
+.stepper li.done::after, .stepper li.on::after { background: var(--green); }
+@media (max-width: 520px) { .stepper li span { display: none; } .stepper li { padding-top: 34px; } }
+.bar2 { height: 3px; background: var(--card-2); margin-top: 18px; }
+.bar2 i { display: block; height: 100%; width: 25%; background: linear-gradient(90deg, var(--accent), var(--accent-hi)); transition: width .3s ease; }
+
+form { margin: 0; }
+form[hidden] { display: none; }
+fieldset { border: 0; margin: 0; padding: 26px 24px 8px; min-width: 0; }
+fieldset[hidden] { display: none; }
+legend { float: left; width: 100%; padding: 0; margin: 0; font-family: var(--display); font-size: 30px; letter-spacing: .03em; color: var(--text); line-height: 1; }
+.lede { clear: both; margin: 0 0 20px; padding-top: 8px; color: var(--muted); font-size: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: end; }
+@media (max-width: 620px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.f { margin: 0 0 20px; }
+.f > label, .f > .lab { display: block; font-family: var(--ui); font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+.req { color: var(--accent-hi); margin-left: 2px; }
+.opt { color: var(--muted); font-weight: 600; font-size: 12px; margin-left: 6px; }
+.hint { display: block; color: var(--muted); font-size: 13px; margin: -2px 0 8px; }
+.hint a { color: var(--soft); }
+input[type=text], input[type=url], input[type=number], textarea {
+	width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; padding: 11px 12px;
+	font: inherit; font-size: 15px; transition: border-color .15s, box-shadow .15s; }
+textarea { min-height: 118px; resize: vertical; line-height: 1.5; display: block; }
+input::placeholder, textarea::placeholder { color: #70747a; }
+input:hover, textarea:hover { border-color: #5d636c; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent-hi); box-shadow: 0 0 0 3px rgba(227,35,44,.22); }
+.bad input, .bad textarea { border-color: var(--accent); }
+.err { display: none; color: #ff8d92; font-size: 13px; margin-top: 6px; font-weight: 600; }
+.bad .err { display: block; }
+.count { float: right; color: var(--muted); font-size: 12px; margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choices label, .scale label { position: relative; cursor: pointer; }
+.choices input, .scale input { position: absolute; opacity: 0; pointer-events: none; }
+.choices span { display: inline-block; min-width: 92px; text-align: center; padding: 10px 18px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--line-2); font-family: var(--ui); font-weight: 600; color: var(--soft); transition: all .15s; }
+.choices label:hover span, .scale label:hover span { border-color: #6a717b; color: var(--text); }
+.choices input:checked + span, .scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.choices input:focus-visible + span, .scale input:focus-visible + span { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+.scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.scale span { display: grid; place-items: center; height: 42px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--line-2); font-family: var(--ui); font-weight: 700; color: var(--soft); transition: all .15s; }
+.scale-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 6px; }
+@media (max-width: 520px) { .scale { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.ticks { display: grid; gap: 10px; }
+.ticks label { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line-2); cursor: pointer; color: var(--soft); transition: border-color .15s, background .15s; }
+.ticks label:hover { border-color: #6a717b; }
+.ticks input { position: absolute; opacity: 0; }
+.ticks i { width: 22px; height: 22px; border-radius: 5px; border: 2px solid #6a717b; display: grid; place-items: center; margin-top: 1px; transition: all .15s; }
+.ticks i::after { content: ""; width: 10px; height: 5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.ticks input:checked ~ i { background: var(--green); border-color: var(--green); }
+.ticks input:checked ~ i::after { opacity: 1; }
+.ticks input:focus-visible ~ i { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+.ticks label.checked { border-color: rgba(60,176,67,.6); background: rgba(60,176,67,.08); color: var(--text); }
+
+.summary { margin: 0 0 22px; padding: 14px 16px; border-radius: 8px; background: var(--card-2); border: 1px dashed var(--line-2); display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; }
+.summary dt { color: var(--muted); } .summary dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px 24px; border-top: 1px solid var(--line); background: var(--card-2); flex-wrap: wrap; }
+.btn { font-family: var(--ui); font-weight: 700; font-size: 15px; border-radius: 6px; padding: 11px 22px; cursor: pointer; border: 1px solid transparent; transition: background .15s, border-color .15s, transform .05s; }
+.btn:active { transform: translateY(1px); }
+.btn.go { background: var(--accent); color: #fff; margin-left: auto; }
+.btn.go:hover { background: var(--accent-hi); }
+.btn.back { background: transparent; color: var(--soft); border-color: var(--line-2); }
+.btn.back:hover { color: var(--text); border-color: #6a717b; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn[hidden] { display: none; }
+.saved { color: var(--muted); font-size: 12.5px; }
+.alert { margin: 0 24px 20px; padding: 12px 14px; border-radius: 6px; background: rgba(227,35,44,.12); border: 1px solid rgba(227,35,44,.5); color: #ffd0d2; font-size: 14px; }
+.alert[hidden] { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.done-panel { padding: 46px 28px 44px; text-align: center; }
+.done-panel[hidden] { display: none; }
+.tick { width: 72px; height: 72px; border-radius: 50%; background: rgba(60,176,67,.15); border: 2px solid var(--green); display: grid; place-items: center; margin: 0 auto 18px; }
+.tick svg { width: 36px; height: 36px; color: var(--green); }
+.done-panel h2 { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: .03em; margin: 0 0 8px; }
+.done-panel p { margin: 0 auto 10px; max-width: 460px; color: var(--soft); }
+.done-panel .btn { display: inline-block; text-decoration: none; margin: 14px 0 0; }
+
+footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 20px 40px; }
 footer a { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
@@ -58,7 +179,7 @@ footer a { color: var(--muted); }
 				<circle cx="20" cy="22" r="2.6" fill="#fefefe"/>
 			</svg>
 		</a>
-		<nav class="menu">
+		<nav class="menu" aria-label="Site">
 			<a href="./">Home</a>
 			<a href="./#rules">Rules</a>
 			<a href="staff.html" aria-current="page">Staff Apps</a>
@@ -68,47 +189,341 @@ footer a { color: var(--muted); }
 	</div>
 </header>
 
-<main>
-	<section class="splash">
-		<h1>Staff Applications</h1>
-		<p class="status">Trial Moderator &middot; <b>Open</b></p>
-	</section>
-
-	<section class="wide">
-		<h2>Requirements</h2>
-		<ul>
-			<li><b>16+ years old.</b> We will NOT accept anyone under.</li>
-			<li>Must be able to communicate proficiently, verbally and written.</li>
-			<li>Express your ideas, give us suggestions, report any exploits.</li>
-			<li>Must not have a VAC ban less than 365 days old.</li>
-			<li>Have a microphone (not required but preferred).</li>
-			<li>Must possess intermediate knowledge of the game's general fundamentals.</li>
-			<li>Steam Guard (phone app) and Discord two-factor must both be switched on.</li>
+<section class="hero">
+	<div class="hero-in">
+		<span class="pill" id="pill"><i></i><span id="pillText">Applications open</span></span>
+		<h1>Join the <b>staff team</b></h1>
+		<p>Imperium Network is looking for Trial Moderators: people who are on often, stay calm, and care more about the server than about having powers.</p>
+		<ul class="facts">
+			<li>Role: <b>Trial Moderator</b></li>
+			<li>Takes about <b>10 minutes</b></li>
+			<li>Answer within <b>7 days</b></li>
 		</ul>
-	</section>
+	</div>
+</section>
 
-	<section class="wide">
-		<h2>How it works</h2>
-		<ol>
-			<li>Fill in the form below. It takes about 10 minutes.</li>
-			<li>Staff review it. You hear back on Discord within 7 days, yes or no.</li>
-			<li>If it's a yes: a short chat with the owner, then a 2-week trial as Trial Mod.</li>
-		</ol>
-		<p>Please don't ask staff about your application. Questions before applying go in the questions forum on our
-			<a href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Discord</a>.</p>
-		<p class="note">Your answers are seen only by the Imperium Network owner and staff, and are used only to review your application.</p>
-	</section>
+<div class="wrap">
+	<aside class="side">
+		<section class="box">
+			<h2>Requirements</h2>
+			<ul class="reqs">
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>16+ years old.</b> We will NOT accept anyone under.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Able to communicate proficiently, verbally and written.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Express your ideas, give us suggestions, report any exploits.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>No VAC ban less than 365 days old.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>A microphone is preferred, not required.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Intermediate knowledge of the game's general fundamentals.</span></li>
+				<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Steam Guard and Discord two-factor</b> both switched on.</span></li>
+			</ul>
+		</section>
+		<section class="box">
+			<h2>How it works</h2>
+			<ol class="steps-how">
+				<li><span>Fill in the application on this page.</span></li>
+				<li><span>Staff review it. You hear back on Discord within 7 days, yes or no.</span></li>
+				<li><span>If it's a yes: a short chat with the owner, then a 2-week trial as Trial Mod.</span></li>
+			</ol>
+			<p class="small">Please don't ask staff about your application. Questions before applying go in the questions forum on our <a href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Discord</a>.</p>
+		</section>
+	</aside>
 
-	<section class="form">
-		<!-- The Google Form built by staff/staff_form_setup.gs (run links() there to print these addresses again). -->
-		<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeY4z6LKVLgx3-UMQzwLg-J6kHTan1eFHQSmUt_GIavunahOA/viewform?embedded=true" title="Imperium Network staff application form" loading="lazy">Loading the form…</iframe>
-		<p class="fallback note">Form not showing? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeY4z6LKVLgx3-UMQzwLg-J6kHTan1eFHQSmUt_GIavunahOA/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-	</section>
-</main>
+	<main class="app" id="app">
+		<div class="app-head" id="head">
+			<ol class="stepper" id="stepper" aria-label="Progress">
+				<li data-n="1" class="on"><span>About you</span></li>
+				<li data-n="2"><span>Your history</span></li>
+				<li data-n="3"><span>Scenarios</span></li>
+				<li data-n="4"><span>Confirm</span></li>
+			</ol>
+		</div>
+		<div class="bar2" id="bar2"><i id="prog"></i></div>
+
+		<form id="form" novalidate autocomplete="off">
+			<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+			<fieldset data-step="0">
+				<legend>About you</legend>
+				<p class="lede">The basics, so we know who is applying.</p>
+				<div class="grid2">
+					<div class="f"><label for="steamname">Current Steam user name <span class="req">*</span></label>
+						<input type="text" id="steamname" data-entry="797852444" required maxlength="80"><div class="err">Enter your Steam name.</div></div>
+					<div class="f"><label for="discord">Discord name <span class="req">*</span></label>
+						<input type="text" id="discord" data-entry="110344252" required maxlength="80" placeholder="your username, not display name"><div class="err">Enter your Discord username.</div></div>
+				</div>
+				<div class="f"><label for="profile">Steam profile link <span class="req">*</span></label>
+					<span class="hint">Looks like https://steamcommunity.com/id/yourname or https://steamcommunity.com/profiles/7656...</span>
+					<input type="url" id="profile" data-entry="2078796121" required maxlength="200" inputmode="url" data-pattern="^https?://steamcommunity\.com/(id|profiles)/[^ ]+$"><div class="err">Paste the link to your Steam profile (it starts with https://steamcommunity.com/).</div></div>
+				<div class="f"><label for="steamid">Steam ID <span class="req">*</span></label>
+					<span class="hint">Your 17-digit SteamID64. Find it at <a href="https://steamid.io" target="_blank" rel="noopener">steamid.io</a>, or it's the number in a /profiles/ link.</span>
+					<input type="text" id="steamid" data-entry="547563399" required maxlength="17" inputmode="numeric" data-pattern="^7656119[0-9]{10}$" placeholder="7656119..."><div class="err">That should be 17 digits starting with 7656119.</div></div>
+				<div class="grid2">
+					<div class="f"><label for="age">How old are you? <span class="req">*</span></label>
+						<input type="number" id="age" data-entry="1443590722" required min="10" max="99" inputmode="numeric"><div class="err" id="ageErr">Enter your age as a number.</div></div>
+					<div class="f"><label for="tz">Time zone, and when you're usually on <span class="req">*</span></label>
+						<input type="text" id="tz" data-entry="320789255" required maxlength="160" placeholder="EST, weekday evenings"><div class="err">Tell us your time zone and usual hours.</div></div>
+					<div class="f"><label for="hrsServer">Hours on our server <span class="opt">optional</span></label>
+						<input type="text" id="hrsServer" data-entry="442181386" maxlength="40"></div>
+					<div class="f"><label for="hrsGame">Hours on Garry's Mod in total <span class="req">*</span></label>
+						<input type="text" id="hrsGame" data-entry="1651093017" required maxlength="40"><div class="err">Roughly how many hours do you have on the game?</div></div>
+				</div>
+				<div class="f"><label for="friends">Who else do you play with on the server? <span class="opt">optional</span></label>
+					<input type="text" id="friends" data-entry="2073644162" maxlength="200"></div>
+			</fieldset>
+
+			<fieldset data-step="1" hidden>
+				<legend>Your history</legend>
+				<p class="lede">Honest answers don't count against you. Hidden ones do.</p>
+				<div class="f"><label for="exp">Do you have any experience as staff on other servers? If so, what servers? <span class="req">*</span></label>
+					<span class="hint">Which server, what rank, and why it ended. "None" is a fine answer.</span>
+					<textarea id="exp" data-entry="1930402499" required maxlength="1500"></textarea><span class="count"></span><div class="err">Answer this one, even if it's "none".</div></div>
+				<div class="f"><label for="bans">Have you ever been banned, kicked or warned, on Imperium or anywhere else? What happened? <span class="req">*</span></label>
+					<span class="hint">Include any VAC or game ban.</span>
+					<textarea id="bans" data-entry="1561690867" required maxlength="1500"></textarea><span class="count"></span><div class="err">Answer this one, even if it's "never".</div></div>
+				<div class="grid2">
+					<div class="f" id="micF"><span class="lab">Do you have a microphone? <span class="req">*</span></span>
+						<div class="choices" role="radiogroup" aria-label="Do you have a microphone?">
+							<label><input type="radio" name="mic" value="Yes" data-entry="84845679"><span>Yes</span></label>
+							<label><input type="radio" name="mic" value="No" data-entry="84845679"><span>No</span></label>
+						</div><div class="err">Pick one.</div></div>
+					<div class="f"><label for="langs">What languages can you speak? <span class="req">*</span></label>
+						<input type="text" id="langs" data-entry="1644139906" required maxlength="120"><div class="err">List the languages you speak.</div></div>
+				</div>
+				<div class="f" id="scaleF"><span class="lab">How proficient are you with communication? <span class="req">*</span></span>
+					<div class="scale" role="radiogroup" aria-label="Communication, 1 to 10">
+						<label><input type="radio" name="comm" value="1" data-entry="400557535"><span>1</span></label>
+						<label><input type="radio" name="comm" value="2" data-entry="400557535"><span>2</span></label>
+						<label><input type="radio" name="comm" value="3" data-entry="400557535"><span>3</span></label>
+						<label><input type="radio" name="comm" value="4" data-entry="400557535"><span>4</span></label>
+						<label><input type="radio" name="comm" value="5" data-entry="400557535"><span>5</span></label>
+						<label><input type="radio" name="comm" value="6" data-entry="400557535"><span>6</span></label>
+						<label><input type="radio" name="comm" value="7" data-entry="400557535"><span>7</span></label>
+						<label><input type="radio" name="comm" value="8" data-entry="400557535"><span>8</span></label>
+						<label><input type="radio" name="comm" value="9" data-entry="400557535"><span>9</span></label>
+						<label><input type="radio" name="comm" value="10" data-entry="400557535"><span>10</span></label>
+					</div>
+					<div class="scale-ends"><span>1 = poor</span><span>10 = excellent</span></div>
+					<div class="err">Pick a number from 1 to 10.</div></div>
+			</fieldset>
+
+			<fieldset data-step="2" hidden>
+				<legend>Scenarios</legend>
+				<p class="lede">These matter most. There is rarely one right answer: we want to see how you think.</p>
+				<div class="f"><label for="q1">If a player criticized you for your gameplay or moderative ability, how would you react? <span class="req">*</span></label>
+					<textarea id="q1" data-entry="61232686" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="q2">What positive traits do you believe you will bring to the server? <span class="req">*</span></label>
+					<textarea id="q2" data-entry="740538531" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="q3">Several players say someone is using an aimbot, and you are the only staff member on. What do you do, step by step? <span class="req">*</span></label>
+					<textarea id="q3" data-entry="438151436" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="q4">Your friend breaks a rule and asks you to let it slide. What do you do? <span class="req">*</span></label>
+					<textarea id="q4" data-entry="1313446675" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="q5">Someone posts another player's real name, address or IP in chat. What do you do? <span class="req">*</span></label>
+					<textarea id="q5" data-entry="806696092" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="q6">A staff member above you is abusing their powers. What do you do? <span class="req">*</span></label>
+					<textarea id="q6" data-entry="76810783" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+			</fieldset>
+
+			<fieldset data-step="3" hidden>
+				<legend>Confirm and send</legend>
+				<p class="lede">Check who you're applying as, then tick all three boxes.</p>
+				<dl class="summary" id="summary"></dl>
+				<div class="f" id="ticksF">
+					<div class="ticks">
+						<label><input type="checkbox" data-entry="1591800169" value="Steam Guard (phone app) is switched on for my Steam account"><i></i><span>Steam Guard (phone app) is switched on for my Steam account</span></label>
+						<label><input type="checkbox" data-entry="1591800169" value="Two-factor is switched on for my Discord account"><i></i><span>Two-factor is switched on for my Discord account</span></label>
+						<label><input type="checkbox" data-entry="1591800169" value="I understand Trial Mod is a 2-week trial, and that I should not ask staff about my application"><i></i><span>I understand Trial Mod is a 2-week trial, and that I should not ask staff about my application</span></label>
+					</div>
+					<div class="err">All three are required to apply.</div>
+				</div>
+				<p class="small" style="margin:0 0 6px">Your answers are seen only by the Imperium Network owner and staff, and are used only to review your application.</p>
+			</fieldset>
+
+			<div class="alert" id="alert" role="alert" hidden></div>
+			<div class="nav">
+				<button type="button" class="btn back" id="back" hidden>Back</button>
+				<span class="saved" id="saved" aria-live="polite"></span>
+				<button type="button" class="btn go" id="next">Next</button>
+			</div>
+		</form>
+
+		<section class="done-panel" id="done" hidden tabindex="-1">
+			<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+			<h2>Application sent</h2>
+			<p>Thanks, <b id="doneName"></b>. Your application is with the staff team.</p>
+			<p>You'll hear back on Discord within 7 days, yes or no. Please don't ask staff about it in the meantime.</p>
+			<a class="btn back" href="./">Back to the home page</a>
+		</section>
+
+		<section class="done-panel" id="closed" hidden>
+			<h2>Applications are closed</h2>
+			<p>We're not taking staff applications right now. Watch the announcements on our Discord for the next round.</p>
+			<a class="btn go" href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Open Discord</a>
+		</section>
+	</main>
+</div>
 
 <footer>
-	<p>Imperium Network &middot; <a href="./">Back to the home page</a></p>
+	<p>Imperium Network &middot; <a href="./">Home</a> &middot; Form not working? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeY4z6LKVLgx3-UMQzwLg-J6kHTan1eFHQSmUt_GIavunahOA/viewform" target="_blank" rel="noopener">Use the plain version</a></p>
 </footer>
 
+<script>
+(function () {
+	'use strict';
+	// Set to false to show "Applications are closed" (also run closeApplications() in the Google script).
+	var APPLICATIONS_OPEN = true;
+	// The Google Form built by staff/staff_form_setup.gs. Each input's data-entry is that question's id in the form.
+	var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeY4z6LKVLgx3-UMQzwLg-J6kHTan1eFHQSmUt_GIavunahOA/formResponse';
+	var DRAFT_KEY = 'imn-staff-app-draft-v1';
+
+	var $ = function (id) { return document.getElementById(id); };
+	var form = $('form'), sets = Array.prototype.slice.call(form.querySelectorAll('fieldset')), step = 0;
+	var started = Date.now();
+
+	if (!APPLICATIONS_OPEN) {
+		form.hidden = true; $('head').hidden = true; $('bar2').hidden = true; $('closed').hidden = false;
+		$('pill').classList.add('closed'); $('pillText').textContent = 'Applications closed';
+		return;
+	}
+
+	function fieldBox(el) { return el.closest('.f'); }
+	function setBad(box, bad) { if (box) box.classList.toggle('bad', !!bad); }
+
+	function checkInput(el) {
+		var v = el.value.trim(), ok = true;
+		if (el.required && !v) ok = false;
+		if (ok && v && el.dataset.pattern && !(new RegExp(el.dataset.pattern)).test(v)) ok = false;
+		if (el.id === 'age') {
+			var n = Number(v);
+			if (!v || !isFinite(n) || n !== Math.floor(n) || n < 10 || n > 99) { ok = false; $('ageErr').textContent = 'Enter your age as a number.'; }
+			else if (n < 16) { ok = false; $('ageErr').textContent = 'Sorry: you need to be 16 or older to apply.'; }
+		}
+		setBad(fieldBox(el), !ok);
+		el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+		return ok;
+	}
+	function checkGroup(boxId, sel, need) {
+		var ok = form.querySelectorAll(sel + ':checked').length >= need;
+		setBad($(boxId), !ok); return ok;
+	}
+	function validate(i) {
+		var ok = true, first = null;
+		sets[i].querySelectorAll('input[type=text], input[type=url], input[type=number], textarea').forEach(function (el) {
+			if (!checkInput(el)) { ok = false; first = first || el; }
+		});
+		if (i === 1) {
+			if (!checkGroup('micF', 'input[name=mic]', 1)) { ok = false; first = first || form.querySelector('input[name=mic]'); }
+			if (!checkGroup('scaleF', 'input[name=comm]', 1)) { ok = false; first = first || form.querySelector('input[name=comm]'); }
+		}
+		if (i === 3 && !checkGroup('ticksF', '.ticks input', 3)) { ok = false; first = first || form.querySelector('.ticks input:not(:checked)'); }
+		if (first) { first.focus({ preventScroll: true }); (fieldBox(first) || first).scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+		return ok;
+	}
+
+	function show(i, quiet) {
+		step = i;
+		sets.forEach(function (fs, k) { fs.hidden = k !== i; });
+		Array.prototype.forEach.call($('stepper').children, function (li, k) {
+			li.classList.toggle('on', k === i); li.classList.toggle('done', k < i);
+			if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+		});
+		$('prog').style.width = ((i + 1) / sets.length * 100) + '%';
+		$('back').hidden = i === 0;
+		$('next').textContent = i === sets.length - 1 ? 'Send application' : 'Next';
+		$('alert').hidden = true;
+		if (i === sets.length - 1) fillSummary();
+		if (!quiet) $('app').scrollIntoView({ block: 'start', behavior: 'smooth' });
+	}
+	function fillSummary() {
+		var rows = [['Steam name', $('steamname').value], ['Discord', $('discord').value], ['Steam ID', $('steamid').value], ['Profile', $('profile').value], ['Age', $('age').value]];
+		var dl = $('summary'); dl.textContent = '';
+		rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1].trim() || '-'; dl.appendChild(dt); dl.appendChild(dd); });
+	}
+
+	// small helpers: live counters, tidy errors as you type, fill the Steam ID from a /profiles/ link, remember a draft
+	form.querySelectorAll('textarea').forEach(function (t) {
+		var c = t.parentNode.querySelector('.count');
+		var upd = function () { if (c) c.textContent = t.value.length + ' / ' + t.maxLength; };
+		t.addEventListener('input', upd); upd();
+	});
+	form.addEventListener('input', function (e) {
+		var el = e.target, box = fieldBox(el);
+		if (box && box.classList.contains('bad') && el.matches('input[type=text], input[type=url], input[type=number], textarea')) checkInput(el);
+		saveDraft();
+	});
+	form.addEventListener('change', function (e) {
+		var el = e.target;
+		if (el.name === 'mic') setBad($('micF'), false);
+		if (el.name === 'comm') setBad($('scaleF'), false);
+		if (el.type === 'checkbox') { el.closest('label').classList.toggle('checked', el.checked); if (form.querySelectorAll('.ticks input:checked').length === 3) setBad($('ticksF'), false); }
+		saveDraft();
+	});
+	$('profile').addEventListener('blur', function () {
+		var m = /steamcommunity\.com\/profiles\/(7656119[0-9]{10})/.exec(this.value);
+		if (m && !$('steamid').value.trim()) { $('steamid').value = m[1]; checkInput($('steamid')); }
+	});
+
+	var saveTimer;
+	function saveDraft() {
+		clearTimeout(saveTimer);
+		saveTimer = setTimeout(function () {
+			try {
+				var d = {};
+				form.querySelectorAll('input[id], textarea[id]').forEach(function (el) { if (el.id !== 'website') d[el.id] = el.value; });
+				['mic', 'comm'].forEach(function (n) { var c = form.querySelector('input[name=' + n + ']:checked'); if (c) d[n] = c.value; });
+				localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+				$('saved').textContent = 'Draft saved on this device';
+			} catch (err) { /* private mode: no draft, the form still works */ }
+		}, 500);
+	}
+	function loadDraft() {
+		try {
+			var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if (!d) return;
+			Object.keys(d).forEach(function (k) {
+				if (k === 'mic' || k === 'comm') { var r = form.querySelector('input[name=' + k + '][value="' + String(d[k]).replace(/[^A-Za-z0-9]/g, '') + '"]'); if (r) r.checked = true; }
+				else { var el = $(k); if (el && typeof d[k] === 'string') el.value = d[k]; }
+			});
+			form.querySelectorAll('textarea').forEach(function (t) { t.dispatchEvent(new Event('input', { bubbles: false })); });
+			$('saved').textContent = 'Picked up your saved draft';
+		} catch (err) { }
+	}
+
+	function collect() {
+		var p = new URLSearchParams();
+		form.querySelectorAll('[data-entry]').forEach(function (el) {
+			if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+			var v = el.value.trim(); if (!v) return;
+			p.append('entry.' + el.dataset.entry, v);
+		});
+		p.append('fvv', '1'); p.append('pageHistory', '0,1,2,3');
+		return p;
+	}
+	function finish() {
+		try { localStorage.removeItem(DRAFT_KEY); } catch (err) { }
+		$('doneName').textContent = $('steamname').value.trim();
+		form.hidden = true; $('head').hidden = true; $('bar2').hidden = true; $('done').hidden = false;
+		$('done').focus({ preventScroll: true }); $('app').scrollIntoView({ block: 'start', behavior: 'smooth' });
+	}
+	function send() {
+		var btn = $('next'); btn.disabled = true; btn.textContent = 'Sending…';
+		// a filled hidden field or an impossibly fast submit is a bot: show the same result, send nothing
+		if ($('website').value || Date.now() - started < 15000) { setTimeout(finish, 900); return; }
+		fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: collect() }).then(finish).catch(function () {
+			btn.disabled = false; btn.textContent = 'Send application';
+			var a = $('alert'); a.hidden = false;
+			a.textContent = 'That did not send. Check your internet connection and press Send again. Your answers are still here.';
+		});
+	}
+
+	$('next').addEventListener('click', function () {
+		if (!validate(step)) return;
+		if (step < sets.length - 1) show(step + 1); else send();
+	});
+	$('back').addEventListener('click', function () { if (step > 0) show(step - 1); });
+	form.addEventListener('submit', function (e) { e.preventDefault(); });
+	form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); $('next').click(); } });
+
+	loadDraft();
+	show(0, true);
+})();
+</script>
 </body>
 </html>
