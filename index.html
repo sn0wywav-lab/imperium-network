@@ -44,13 +44,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu { display: flex; gap: 22px; font-family: var(--ui); font-weight: 600; font-size: 15px; }
 .menu a { text-decoration: none; color: var(--muted); }
 .menu a:hover { color: var(--text); }
-@media (max-width: 640px) {
+@media (max-width: 800px) {
 	.menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bar); flex-direction: column; gap: 0;
 		padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 	.menu.open { display: flex; }
 	.menu a { padding: 12px 0; border-top: 1px solid var(--card); }
 }
-@media (min-width: 641px) { .burger { display: none; } }
+@media (min-width: 801px) { .burger { display: none; } }
 
 main { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; padding-block: 46px 70px;
 	padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -72,6 +72,7 @@ main { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; 
 .card .go:hover { text-decoration: underline; }
 .card .soon { color: var(--muted); font-weight: 600; }
 .card .soon:hover { text-decoration: none; }
+.card.full { grid-column: 1 / -1; }
 .steam { color: #1b78c8; } .green { color: var(--green); } .red { color: var(--red); } .blue { color: #1b78c8; }
 
 .wide { background: var(--card); border-radius: 3px; padding: 20px 22px; }
@@ -109,6 +110,7 @@ footer a:hover { color: var(--text); }
 			<a href="#top">Home</a>
 			<a href="#rules">Rules</a>
 			<a href="#controls">Controls</a>
+			<a href="staff.html">Staff Apps</a>
 			<a href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Discord</a>
 			<a href="https://steamcommunity.com/groups/ImperiumNetworkIMN" target="_blank" rel="noopener">Steam Group</a>
 			<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843375313" target="_blank" rel="noopener">Workshop</a>
@@ -212,6 +214,16 @@ footer a:hover { color: var(--text); }
 		</dl>
 	</section>
 
+	<section class="splash" id="staff"><h2>Staff Applications</h2></section>
+	<section class="cards">
+		<article class="card full">
+			<div class="ico red"><i class="fas fa-user-shield"></i></div>
+			<h3>Join the staff team</h3>
+			<p>We are taking applications for Trial Moderator. You need to be 16 or older, with Steam Guard and Discord two-factor switched on. The application takes about 10 minutes, and you hear back on Discord within 7 days.</p>
+			<a class="go" href="staff.html">Click here to apply</a>
+		</article>
+	</section>
+
 	<section class="splash" id="donate"><h2>Donate</h2></section>
 	<section class="wide donate">
 		<p class="lead"><span class="star">[&#10033;]</span> Buying a rank supports the server and rewards you!</p>
@@ -238,6 +250,7 @@ footer a:hover { color: var(--text); }
 			<a href="https://steamcommunity.com/groups/ImperiumNetworkIMN" target="_blank" rel="noopener">Steam group</a>
 			<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843375313" target="_blank" rel="noopener">Workshop collection</a>
 			<a href="#rules">Rules</a>
+			<a href="staff.html">Staff applications</a>
 			<a href="#donate">Donate</a>
 		</nav>
 		<span>Imperium Network &middot; A fan revival of Emperor Network and Meridian, not affiliated with Valve</span>
