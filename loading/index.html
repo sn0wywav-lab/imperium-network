@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Imperium Network</title>
+    <!-- Imperium Network loading screen (2026-12-04): MRN's K-Load v2 'slick' page (K-Load by kanalumaddela, MIT licence,
+         https://github.com/kanalumaddela/k-load-v2) with our name, our players' screenshots and no third-party tracking. -->
+    <meta charset="utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+
+    <style>
+    /*
+    * K-Load v2 (https://demo.maddela.org/k-load/).
+    *
+    * @link      https://www.maddela.org
+    * @link      https://github.com/kanalumaddela/k-load-v2
+    *
+    * @author    kanalumaddela <git@maddela.org>
+    * @copyright Copyright (c) 2018-2021 kanalumaddela
+    * @license   MIT
+    */
+
+    *, *:before, *:after {
+        -webkit-box-sizing: inherit;
+        box-sizing: inherit;
+    }
+
+    html {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+    }
+
+    body {
+        font-family: sans-serif;
+        /*color: #fff;*/
+        /*background-color: #000;*/
+    }
+
+    body:before {
+        z-index: -999999;
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    body, .no-margin {
+        margin: 0 !important;
+    }
+
+    .no-padding {
+        padding: 0 !important;
+    }
+
+    .linear-transition {
+        -webkit-transition: all 0.3s linear;
+    }
+
+    .fixed-background, .overlay, .overlay:before {
+        z-index: -99999;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 0;
+    }
+
+    .overlay:before {
+        content: '';
+    }
+
+    .overlay {
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .overlay.dark {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .overlay.dots {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADAQMAAABs5if8AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURQAAAAAAAKVnuc8AAAABdFJOUwBA5thmAAAADElEQVQI12NoYAACAAKGAIH/kuy5AAAAAElFTkSuQmCC');
+    }
+
+    .overlay.vertical {
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAEklEQVQImWNgQID/TEgcBhQOABtaAQQflFz/AAAAAElFTkSuQmCC);
+    }
+
+    .overlay.horizontal {
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAEklEQVQImWNgwAUYGRgY/sM4AAkrAQG/PtYkAAAAAElFTkSuQmCC);
+    }
+
+    .overlay.diagonal-left {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAEAQMAAACTPww9AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURQAAAAAAAKVnuc8AAAABdFJOUwBA5thmAAAAEElEQVQI12MQYFBgcGBoAAACWADxfYADLwAAAABJRU5ErkJggg==');
+    }
+
+    .overlay.diagonal-right {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAEAQMAAACTPww9AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURQAAAAAAAKVnuc8AAAABdFJOUwBA5thmAAAAEElEQVQI12NoYHBgUGAQAAAFOADxk53MZwAAAABJRU5ErkJggg==');
+    }
+
+    .plz-hide, .hide {
+        display: none;
+    }
+
+    .fucking-hide {
+        display: none !important;
+    }
+
+    .avatar {
+        max-width: 175px;
+    }
+
+    .avatar.medium {
+        max-width: 125px;
+    }
+
+    .avatar.small {
+        max-width: 75px;
+    }
+
+    .avatar.extra.small {
+        max-width: 25px;
+    }
+
+    .avatar.circle {
+        border-radius: 50%;
+    }
+
+    .avatar.shadow {
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .pure-center {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        -webkit-transform: translate(-50%, -50%);
+    }
+
+    .pure-center.relative {
+        position: relative;
+    }
+
+    .center-text {
+        text-align: center;
+    }
+
+    .fade-in {
+        opacity: 0;
+        -webkit-animation-name: fade-in;
+        -webkit-animation-fill-mode: forwards;
+        -webkit-animation-duration: 1s;
+    }
+
+    .fade-in.long {
+        -webkit-animation-duration: 3s;
+    }
+
+    .fade-in.delay {
+        -webkit-animation-delay: .75s;
+    }
+
+    .fade-in.long.delay {
+        -webkit-animation-delay: 2s;
+    }
+
+    .messages {
+        opacity: 1;
+        -webkit-transition: opacity 1s ease;
+    }
+
+    @-webkit-keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @-webkit-keyframes fade-out {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    .fixed {
+        position: fixed;
+    }
+
+    .fixed.top {
+        top: 0;
+    }
+
+    .fixed.bottom {
+        bottom: 0;
+    }
+
+    .fixed.left {
+        left: 0;
+    }
+
+    .fixed.right {
+        right: 0;
+    }
+
+    .fixed.vertical-center {
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+    }
+
+    .fixed.horizontal-center {
+        left: 50%;
+        -webkit-transform: translateX(-50%);
+    }
+
+    .loading-bar {
+        max-width: 100%;
+        height: 5px;
+        -webkit-transition: all 0.3s linear;
+    }
+
+    .svg-icon {
+        width: 25px;
+        height: 25px;
+    }
+
+    .svg-icon path {
+        fill: currentColor;
+    }
+
+    .k-load-staff-block, .k-load-rule-block {
+        display: none;
+        opacity: 0;
+        -webkit-transition: opacity 1s ease;
+    }
+
+    .k-load-rule-block {
+        -webkit-transition: opacity .5s ease;
+    }
+
+    .k-load-staff-block.active, .k-load-rule-block.active {
+        opacity: 1;
+    }
+    .k-load-staff-avatar {
+        font-size: 0;
+    }
+
+    #k-load-rules {
+        counter-reset: rule;
+    }
+
+    .k-load-rule {
+        counter-increment: rule;
+    }
+
+</style>
+
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:300,400,700">
+
+        <style>
+    /*
+     * K-Load v2 (https://demo.maddela.org/k-load/).
+     *
+     * @link      https://www.maddela.org
+     * @link      https://github.com/kanalumaddela/k-load-v2
+     *
+     * @author    kanalumaddela <git@maddela.org>
+     * @copyright Copyright (c) 2018-2019 Maddela
+     * @license   MIT
+     */
+
+    body {
+        font-family: 'Quicksand', sans-serif;
+        font-weight: 400;
+        color: #fff;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 400;
+    }
+
+    b {
+        font-weight: 700;
+    }
+
+    #info-block, #music-block {
+        left: 15px;
+    }
+
+    #music-block {
+        bottom: 15px;
+        height: 50px;
+        vertical-align: middle;
+        -webkit-transition: opacity .2s ease;
+    }
+
+    .community-name {
+        margin: 15px 0 10px 0;
+        font-weight: 300;
+        font-size: 3rem;
+    }
+
+    .pure-center {
+        width: 80%;
+        text-align: center;
+    }
+
+    #loading-bar-outer {
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    #loading-bar-outer, .loading-bar {
+        height: 5px;
+        border-radius: 3px;
+    }
+
+    .loading-bar {
+        background-color: #f5f5f5;
+        -webkit-transition: 0.25s linear;
+    }
+
+    .current-song {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+</style>
+
+        <style>
+            body:before {
+                background-image: linear-gradient(160deg, #13284a 0%, #05070c 80%);
+            }
+        </style>
+    
+    <style>
+        
+                    .bg-primary-50{background-color: rgb(244,251,250);}.text-primary-50{color: rgb(244,251,250);}.bg-primary-100{background-color: rgb(234,246,246);}.text-primary-100{color: rgb(234,246,246);}.bg-primary-200{background-color: rgb(202,233,232);}.text-primary-200{color: rgb(202,233,232);}.bg-primary-300{background-color: rgb(170,219,218);}.text-primary-300{color: rgb(170,219,218);}.bg-primary-400{background-color: rgb(106,193,190);}.text-primary-400{color: rgb(106,193,190);}.bg-primary-500{background-color: rgb(42,166,162);}.text-primary-500{color: rgb(42,166,162);}.bg-primary-600{background-color: rgb(38,149,146);}.text-primary-600{color: rgb(38,149,146);}.bg-primary-700{background-color: rgb(32,125,122);}.text-primary-700{color: rgb(32,125,122);}.bg-primary-800{background-color: rgb(25,100,97);}.text-primary-800{color: rgb(25,100,97);}.bg-primary-900{background-color: rgb(21,81,79);}.text-primary-900{color: rgb(21,81,79);}
+        
+        
+            </style>
+</head>
+<body class="">
+
+<div class="overlay "></div>
+
+    <div id="info-block" class="fixed top left">
+        <h1 class="community-name">Imperium Network</h1>
+        <p>we are currently playing <b><span class="gamemode"></span></b> on <b><span
+                    class="map">gm_bigcity</span></b></p>
+    </div>
+
+    <div class="pure-center">
+        <p class="status">Retrieving server info...</p>
+        <div id="loading-bar-outer">
+            <div class="loading-bar"></div>
+        </div>
+        <p class="messages"></p>
+    </div>
+
+    <div id="music-block" class="fixed bottom left music-container hide">
+        <p style="margin:0;">you are listening to</p>
+        <p class="current-song"></p>
+    </div>
+<script type="text/javascript">
+    window.globalConfig = JSON.parse('{\u0022backgrounds\u0022:{\u0022random\u0022:true,\u0022fade\u0022:1000,\u0022duration\u0022:5000},\u0022messages\u0022:{\u0022random\u0022:true,\u0022fade\u0022:1000,\u0022duration\u0022:5000},\u0022staff\u0022:{\u0022duration\u0022:6000,\u0022perPage\u0022:1},\u0022rules\u0022:{\u0022perPage\u0022:4,\u0022fade\u0022:500,\u0022duration\u0022:8000},\u0022music\u0022:{\u0022volume\u0022:10}}');
+
+    window.backgrounds = ["bg01.jpg", "bg02.jpg", "bg03.jpg", "bg04.jpg", "bg05.jpg", "bg06.jpg", "bg07.jpg", "bg09.jpg", "bg10.jpg", "bg11.jpg", "bg12.jpg", "bg13.jpg", "bg14.jpg", "bg15.jpg"];
+
+    window.messages = [{message: "Welcome to Imperium Network!"}, {message: "Join our Discord: discord.gg/tqqPjR2Prx"}, {message: "Type !shop in chat to open the shop"}, {message: "Screenshots by our players - post yours in #loading-screens on our Discord"}];
+
+    window.staff = [];
+
+    window.rules = [];
+
+    window.music = [];
+</script>
+
+
+<script type="text/javascript">
+    var currentProgress, demoInterval;
+
+    const gamemodes = {
+        cinema: 'Cinema',
+        demo: 'Demo',
+        darkrp: 'DarkRP',
+        deathrun: 'Deathrun',
+        jailbreak: 'Jailbreak',
+        melonbomber: 'Melon Bomber',
+        militaryrp: 'MilitaryRP',
+        murder: 'Murder',
+        morbus: 'Morbus',
+        policerp: 'PoliceRP',
+        prophunt: 'Prophunt',
+        sandbox: 'Sandbox',
+        santosrp: 'SantosRP',
+        schoolrp: 'SchoolRP',
+        starwarsrp: 'SWRP',
+        stopitslender: 'Stop it Slender',
+        slashers: 'Slashers',
+        terrortown: 'TTT',
+    };
+
+    const elem = function (tag, attrs, children) {
+        const elem = document.createElement(tag);
+
+        Object.keys(attrs).forEach(function (key) {
+            if (key in document.createElement(tag)) {
+                elem[key] = attrs[key];
+            } else {
+                elem.setAttribute(key, attrs[key]);
+            }
+        });
+
+        if (Array.isArray(children)) {
+            children.forEach(function (child) {
+                if (typeof child === "string") {
+                    child = document.createTextNode(child);
+                }
+                elem.appendChild(child);
+            });
+        }
+
+        return elem;
+    };
+
+    const clearChildren = function (parent) {
+        while (parent.firstChild) {
+            parent.removeChild(parent.firstChild);
+        }
+    };
+
+    /**
+     * Generate a random string.
+     *
+     * @returns {string}
+     */
+    const str_random = function () {
+        return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    };
+
+    /**
+     * {@link https://stackoverflow.com/a/1349426}
+     *
+     * @param length
+     * @returns {string}
+     */
+    const str_random_v2 = function (length) {
+        var text = "";
+        const possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+        if (!length) {
+            length = 12;
+        }
+
+        for (var i = 0; i < length; i++) {
+            text += possible.charAt(Math.floor(Math.random() * possible.length));
+        }
+
+        return text;
+    };
+
+    /**
+     * Return a NodeList matching the given selector.
+     *
+     * @param {string} selector
+     * @returns {NodeListOf<Element>}
+     */
+    const getElements = function (selector) {
+        return document.querySelectorAll(selector);
+    };
+
+    const randColor = function () {
+        return "#" + ((1 << 24) * Math.random() | 0).toString(16);
+    };
+
+    const shuffle = function (array) {
+        var i, j = 0, temp = null;
+
+        for (i = array.length - 1; i > 0; i -= 1) {
+            j = Math.floor(Math.random() * (i + 1));
+            temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+        }
+    };
+
+    const text = function (selector, text) {
+        [].forEach.call(getElements(selector), function (elem) {
+            elem.textContent = text;
+        });
+    };
+
+    const width = function (selector, width) {
+        [].forEach.call(getElements(selector), function (elem) {
+            elem.style.width = width;
+        });
+    };
+
+    const image = function (selector, src) {
+        [].forEach.call(getElements(selector), function (elem) {
+            elem.src = src;
+        });
+    };
+
+    const clamp = function (num, min, max) {
+        if (!min && !max) {
+            console.error('clamp() min and max not defined!');
+            return;
+        }
+
+        if (!max) {
+            max = Infinity;
+        }
+        if (!min) {
+            min = -Infinity;
+        }
+
+        return Math.min(Math.max(num, min), max);
+    };
+
+    const rgbToRgba = function (rgb, alpha) {
+        return rgb.replace('rgb', 'rgba').replace(')', ','+alpha+')');
+    };
+</script>
+<script type="text/javascript">
+    var KLoad = {
+        isGmod: navigator.userAgent.toLowerCase().indexOf('valve') !== -1,
+        loadingHooks: {},
+        events: {},
+        data: {
+            demoMode: false,
+            volume: 15,
+            GameDetails: {},
+            files: {
+                downloaded: 0,
+                needed: 1,
+                total: 1,
+                downloadComplete: false,
+            },
+        },
+        finishedStatuses: [
+            'Sending client info...',
+            'Client info sent!',
+            'Received all Lua files we needed!',
+            'No files to request!',
+            'Starting Lua...',
+        ],
+        tmp: {
+            ignoreLoadings: false,
+            lastFileDownloaded: null,
+            statuses: [],
+            progressRegex: /(\d+)\/(\d+)/,
+        }
+    };
+
+
+    KLoad.emit = function (event) {
+        if (typeof KLoad.events[event] !== 'undefined') {
+            const args = [].slice.call(arguments);
+            args.shift();
+
+            KLoad.events[event].forEach(function (func) {
+                func.apply(null, args);
+            });
+        }
+    };
+
+    KLoad.on = function (event, func) {
+        if (typeof KLoad.events[event] === 'undefined') {
+            KLoad.events[event] = [];
+        }
+
+        KLoad.events[event].push(func);
+    };
+
+    KLoad.on('GameDetails', function (servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language, gamemodeNice) {
+        KLoad.data.GameDetails.servername = servername;
+        KLoad.data.GameDetails.serverurl = serverurl;
+        KLoad.data.GameDetails.mapname = mapname;
+        KLoad.data.GameDetails.maxplayers = maxplayers;
+        KLoad.data.GameDetails.steamid = steamid;
+        KLoad.data.GameDetails.gamemode = gamemode;
+        KLoad.data.GameDetails.volume = volume;
+        KLoad.data.GameDetails.language = language;
+        KLoad.data.GameDetails.gamemodeNice = gamemodeNice;
+
+        text('.server-name', servername);
+        text('.server-url', serverurl);
+        text('.map', mapname);
+        text('.mapname', mapname);
+        text('.max-players', maxplayers);
+        text('.steamid', steamid);
+        text('.gamemode', gamemodes[gamemode] || gamemode);
+        text('.volume', volume);
+        text('.language', language);
+        text('.gamemodeNice', gamemodeNice);
+    });
+
+    KLoad.on('SetFilesTotal', function (total) {
+        KLoad.data.files.total = total;
+        text('.files-total', total);
+    });
+
+    KLoad.on('SetFilesNeeded', function (needed) {
+        KLoad.data.files.needed = needed;
+        text('.files-needed', needed);
+    });
+
+    KLoad.getProgress = function () {
+        const progress = KLoad.data.files.downloaded / KLoad.data.files.needed;
+
+        return {
+            progress: KLoad.data.files.downloadComplete ? 1 : progress,
+            percentage: KLoad.data.files.downloadComplete ? 100 : Math.round(progress * 100)
+        }
+    }
+
+    KLoad.on('DownloadingFile', function (file) {
+        KLoad.data.files.downloaded++;
+
+        if ((KLoad.data.files.needed <= 0 || KLoad.data.files.downloaded >= KLoad.data.files.needed) && !KLoad.data.demoMode) {
+            SetFilesNeeded(KLoad.data.files.downloaded + 1);
+        }
+
+        KLoad.tmp.lastFileDownloaded = file;
+
+        SetStatusChanged('Downloading ' + file);
+        text('.files-downloading', file);
+
+        if (!KLoad.data.files.downloadComplete) {
+            KLoad.emit('DownloadProgress', KLoad.getProgress());
+        }
+    });
+
+    KLoad.on('DownloadProgress', function (data) {
+        text('.files-downloaded', KLoad.data.files.downloaded);
+        text('.percentage', data.percentage + '%');
+
+        [].forEach.call(document.querySelectorAll('.loading-bar, .loading-bar--vertical'), function (elem) {
+            if (elem.classList.contains('.loading-bar--vertical')) {
+                elem.style.height = data.percentage + '%';
+            } else {
+                elem.style.width = data.percentage + '%';
+            }
+        });
+    });
+
+    KLoad.on('SetStatusChanged', function (status) {
+        if (status.indexOf('Extracting') !== -1 || status.indexOf('Retrieving') !== -1) {
+            return;
+        }
+
+        const i = status.indexOf('Loading');
+        if (i !== -1) {
+            if (status.indexOf(KLoad.tmp.lastFileDownloaded) === -1) {
+                KLoad.data.files.downloaded++;
+                KLoad.emit('DownloadProgress', KLoad.getProgress());
+            }
+
+            status = status.substr(i);
+        }
+
+        text('.status', status);
+
+        if (KLoad.finishedStatuses.indexOf(status) !== -1) {
+            KLoad.data.files.downloadComplete = true;
+
+            KLoad.emit('DownloadProgress', {
+                progress: 1,
+                percentage: 100
+            });
+        }
+    });
+
+    KLoad.init = function () {
+        window.GameDetails = function (servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language) {
+            KLoad.emit('GameDetails', servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language)
+        };
+
+        window.SetFilesTotal = function (total) {
+            KLoad.emit('SetFilesTotal', total);
+        };
+
+        window.SetFilesNeeded = function (needed) {
+            KLoad.emit('SetFilesNeeded', needed);
+        };
+
+        window.DownloadingFile = function (fileName) {
+            KLoad.emit('DownloadingFile', fileName);
+        };
+
+        window.SetStatusChanged = function (status) {
+            KLoad.emit('SetStatusChanged', status);
+        };
+    };
+
+    // shuffle before anything is called
+    shuffle(window.backgrounds)
+    shuffle(window.messages)
+    shuffle(window.music)
+
+    function onMessageContainers(callback) {
+        [].forEach.call(document.querySelectorAll('.messages'), callback);
+    }
+
+    var message_counter = 0;
+    if(messages[message_counter]) {
+        text('.messages', messages[message_counter].message);
+
+        var message_rotation = setInterval(function() {
+            message_counter++;
+            if (message_counter >= messages.length) {
+                message_counter = 0;
+            }
+
+            onMessageContainers(function (el) {
+                el.style.opacity = '0';
+
+                setTimeout(function () {
+                    onMessageContainers(function (el) {
+                        el.innerText = messages[message_counter].message;
+                        el.style.opacity = '1';
+                    })
+                }, 1000);
+            });
+        }, window.globalConfig.messages.duration + 500);
+    }
+
+    var gmodload = {};
+    KLoad.Backgrounds = {
+        init: function (backgrounds, options) {
+            this.setBackgrounds(backgrounds);
+            this.setOptions(options);
+            this.setupCss();
+            this.setupContainer();
+            this.data = {
+                currentIndex: -1,
+                backgroundChildren: 0,
+                activeBackgrounds: [],
+                timer: null,
+            }
+
+            if (backgrounds && backgrounds.length) {
+                this.start();
+            }
+
+            return this;
+        },
+
+        start: function () {
+            [].forEach.call(this.backgrounds, function (url) {
+                this.container.appendChild(this.createBackground(url))
+            }.bind(this));
+
+            this.data.activeBackgrounds = this.backgrounds;
+            this.data.backgroundChildren = this.container.querySelectorAll('.bg-item');
+
+            this.nextBackground();
+
+            if (this.data.activeBackgrounds.length > 1) {
+                this.data.timer = setInterval(function () {
+                    this.nextBackground();
+                }.bind(this), this.options.duration);
+            }
+        },
+
+        nextBackground: function () {
+            this.data.currentIndex++;
+
+            if (this.data.currentIndex >= this.data.activeBackgrounds.length) {
+                this.data.currentIndex = 0;
+            }
+
+            const indx = this.data.currentIndex;
+            this.loadBackground(indx);
+            this.loadBackground((indx + 1) % this.data.activeBackgrounds.length);
+
+            this.data.backgroundChildren[indx].style.opacity = '1';
+
+            if (this.data.activeBackgrounds.length > 1) {
+                if (indx === 0) {
+                    this.data.backgroundChildren[this.data.activeBackgrounds.length-1].style.opacity = '0';
+                } else {
+                    this.data.backgroundChildren[indx-1].style.opacity = '0';
+                }
+            }
+
+            return this;
+        },
+
+        loadBackground: function (i) {
+            const el = this.data.backgroundChildren[i];
+            if (el && !el.style.backgroundImage) {
+                el.style.backgroundImage = 'url(' + el.getAttribute('data-bg') + ')';
+            }
+        },
+
+        setupContainer: function () {
+            this.container = document.querySelector('.k-load-background-container');
+
+            if (!this.container) {
+                window.document.body.innerHTML += '<div class="k-load-background-container"></div>';
+                this.container = document.querySelector('.k-load-background-container');
+            }
+
+            return this;
+        },
+
+        setupCss: function () {
+            window.document.body.innerHTML += '<style>body > .k-load-background-container {z-index: -999999;pointer-events: none;position: fixed;top: 50%;left: 50%;width: 110%;height: 110%;-webkit-transform: translate(-50%, -50%)}.k-load-background-container > .bg-item {z-index: -9998;position: absolute;width: 100%;height: 100%;background-size: cover;background-position: center;opacity: 0;-webkit-transition: opacity '+(Math.round(this.options.fade/1000*100)/100)+'s ease-in;}</style>';
+
+            return this;
+        },
+
+        setBackgrounds: function (backgrounds) {
+            if (!backgrounds) {
+                backgrounds = [];
+            }
+
+            this.backgrounds = backgrounds;
+
+            return this;
+        },
+
+        getBackgrounds: function () {
+            return this.backgrounds;
+        },
+
+        createBackground: function (imageUrl) {
+            const div = document.createElement('div');
+
+            div.className = 'bg-item';
+            div.setAttribute('data-bg', imageUrl); // (Imperium) loaded by loadBackground() just before it is shown
+
+            return div;
+        },
+
+        setOptions: function (options) {
+            if (!options) {
+                options = {};
+            }
+
+            this.options = {
+                random:  options.hasOwnProperty('random') ? options.random : true,
+                fade:  options.hasOwnProperty('fade') ? options.fade : 750,
+                duration:  options.hasOwnProperty('duration') ? options.duration : 5*1000,
+            }
+
+            return this;
+        },
+
+        getOptions: function () {
+            return this.options;
+        }
+    }
+
+    KLoad.Music = {
+        init: function (music, volume) {
+            if (!volume) {
+                volume = 0;
+            }
+
+            this.data = {
+                currentIndex: -1,
+                currentlyPlaying: null,
+                songs: [],
+                songNames: [],
+            };
+
+            this.setVolume(volume);
+            this.setMusic(music);
+
+            if (this.data.songs.length) {
+                this.start();
+            }
+
+            return this;
+        },
+
+        start: function () {
+            [].forEach.call(document.querySelectorAll('.music-container'), function (el) {
+                el.style.display = 'block';
+            });
+            this.nextSong();
+            KLoad.emit('MusicStarted');
+        },
+
+        nextSong: function () {
+            this.data.currentIndex++;
+
+            if (this.data.currentIndex >= this.data.songs.length) {
+                this.data.currentIndex = 0;
+            }
+
+            if (this.data.currentlyPlaying) {
+                this.data.currentlyPlaying.pause();
+                this.data.currentlyPlaying.currentTime = 0;
+            }
+
+            this.audios[this.data.currentIndex].volume = this.volume;
+            this.audios[this.data.currentIndex].play();
+
+            this.data.currentlyPlaying = this.audios[this.data.currentIndex];
+            text('.current-song', this.data.currentlyPlaying.title);
+            KLoad.emit('CurrentSong', this.data.currentlyPlaying.title);
+        },
+
+        setMusic: function (music) {
+            if (!music) {
+                music = [];
+            }
+
+            this.data.currentIndex = -1;
+            this.data.songs = music;
+            this.data.songNames = [];
+            this.audios = [];
+
+            [].forEach.call(this.data.songs, function (song) {
+                const aud = new Audio(song.url);
+
+                aud.addEventListener('ended', function () {
+                    this.nextSong();
+                }.bind(this));
+                aud.volume = this.volume;
+                aud.title = song.name;
+
+                this.audios.push(aud);
+                this.data.songNames.push(song.name);
+            }.bind(this));
+
+            return this;
+        },
+
+        setVolume: function (volume) {
+            if (!volume && volume !== 0) {
+                volume = 10;
+            }
+
+            this.volume = volume / 100;
+
+            if (this.data.currentlyPlaying) {
+                this.data.currentlyPlaying.volume = this.volume;
+            }
+
+            return this;
+        }
+    }
+
+    function fixNames(data) {
+        var steamid = data.steamid;
+        text('name_' + steamid, data.personaname);
+    }
+
+    const rules_block = document.getElementById('k-load-rules');
+
+    var rulesInterval, ruleBlockCounter = 0;
+
+    function setRules() {
+        if (rules_block) {
+            clearInterval(rulesInterval);
+            clearChildren(rules_block);
+
+            const num_blocks = Math.ceil(window.rules.length / window.globalConfig.rules.perPage);
+            var ruleCount = 0;
+
+
+            for (var i = 0; i < num_blocks; i++) {
+                var children = [];
+
+                for (var x = 0; x < window.globalConfig.rules.perPage; x++) {
+                    if (ruleCount < window.rules.length) {
+                        children.push(
+                            elem('div', {className: 'k-load-rule', innerText: window.rules[ruleCount].rule})
+                        );
+
+                        ruleCount++;
+                    }
+                }
+
+                rules_block.appendChild(
+                    elem('div', {id: 'k-load-rule-block-' + i, className: 'k-load-rule-block'}, children)
+                );
+            }
+
+            if(!rules_block.childNodes[ruleBlockCounter]) return;
+            rules_block.childNodes[ruleBlockCounter].style.display = 'block';
+            rules_block.childNodes[ruleBlockCounter].classList.add('active');
+
+            if (num_blocks > 1) {
+                rulesInterval = setInterval(function () {
+                    const rules_block = document.getElementById('k-load-rules');
+
+                    rules_block.childNodes[ruleBlockCounter].classList.remove('active');
+                    setTimeout(function () {
+                        rules_block.childNodes[ruleBlockCounter].style.display = 'none';
+
+                        var nextSib = rules_block.childNodes[ruleBlockCounter].nextSibling;
+
+                        if (nextSib) {
+                            ruleBlockCounter++;
+                        } else {
+                            ruleBlockCounter = 0;
+                            nextSib = rules_block.childNodes[ruleBlockCounter];
+                        }
+
+                        nextSib.style.display = 'block';
+
+                        setTimeout(function () {
+                            nextSib.classList.add('active');
+                        }, 100);
+                    }.bind(rules_block), window.globalConfig.rules.fade);
+                }, window.globalConfig.rules.duration);
+            }
+        }
+    }
+
+    KLoad.Rules = {}
+    KLoad.Rules.genericCounterFix = function () {
+        const ruleBlockCssNum = Math.ceil(window.rules.length / window.globalConfig.rules.perPage);
+        var ruleBlockCssFix = '';
+
+        for (var x = 1; x <= ruleBlockCssNum; x++) {
+            ruleBlockCssFix += generateRuleBlockCss(x);
+        }
+
+        function generateRuleBlockCss(nth) {
+            return '.k-load-rule-block:nth-child('+nth+') {counter-reset: rule '+window.globalConfig.rules.perPage*(nth-1)+';}';
+        }
+
+        document.body.innerHTML += '<style>'+ruleBlockCssFix+'</style>';
+    }
+
+    const staff_block = document.getElementById('k-load-staff');
+    var staffInterval, staffBlockCounter = 0, staffActive = false;
+
+    function setStaff() {
+        if (staff_block) {
+            clearInterval(staffInterval);
+            clearChildren(staff_block);
+
+            staffActive = true;
+
+            const num_blocks = Math.ceil(window.staff.length / window.globalConfig.staff.perPage);
+
+            var staffCount = 0;
+            var staff_fade_delay = 1000;
+
+            for (var i = 0; i < num_blocks; i++) {
+                var children = [];
+
+                for (var x = 0; x < window.globalConfig.staff.perPage; x++) {
+                    if (staffCount < staff.length) {
+                        var staff_member = window.staff[staffCount];
+                        children.push(
+                            elem('div', {className: 'k-load-staff'}, [
+                                elem('div', {className: 'k-load-staff-avatar'}, [
+                                    elem('img', {
+                                        className: 'avatar avatar-'+staff_member.steamid
+                                    })
+                                ]),
+                                elem('div', {className: 'k-load-staff-info'}, [
+                                    elem('span', {
+                                        className: 'k-load-staff--name username-' + staff_member.steamid,
+                                        innerText: staff_member.steamid
+                                    }),
+                                    elem('span', {className: 'k-load-staff--rank', innerText: staff_member.rank})
+                                ])
+                            ])
+                        );
+
+                        staffCount++;
+                    }
+                }
+
+                var tmp_staff_block = elem('div', {id: 'k-load-staff-block-' + i, className: 'k-load-staff-block'}, children);
+                staff_block.appendChild(tmp_staff_block);
+            }
+
+            fixStaff(window.staff)
+
+            if (num_blocks > 1) {
+                staffInterval = setInterval(function () {
+                    const staff_block = document.getElementById('k-load-staff');
+
+                    staff_block.childNodes[staffBlockCounter].classList.remove('active');
+                    const tmpCounter = staffBlockCounter;
+                    setTimeout(function () {
+                        staff_block.childNodes[tmpCounter].style.display = 'none';
+
+                        var nextSib = staff_block.childNodes[tmpCounter].nextSibling;
+
+                        if (nextSib) {
+                            staffBlockCounter = tmpCounter+1;
+                        } else {
+                            staffBlockCounter = 0;
+                            nextSib = staff_block.childNodes[staffBlockCounter];
+                        }
+                        nextSib.style.display = 'block';
+
+                        setTimeout(function () {
+                            nextSib.classList.add('active');
+                        }, 100);
+                    }.bind(staff_block), staff_fade_delay / 2);
+                }, window.globalConfig.staff.duration);
+            }
+        }
+    }
+
+    function fixStaff(data) {
+        for (var i = 0; i < data.length; i++) {
+            var row = data[i]
+            text('.username-'+row.steamid, row.personaname);
+            image('.avatar-'+row.steamid, 'https://images.weserv.nl/?url=' + row.avatarmedium);
+        }
+
+        if(!staff_block.childNodes[staffBlockCounter]) return;
+
+        staff_block.childNodes[staffBlockCounter].style.display = 'block';
+        staff_block.childNodes[staffBlockCounter].classList.add('active');
+    }
+
+    setStaff();
+    setRules();
+</script>
+
+
+<script>
+    KLoad.init();
+
+    if(backgrounds.length > 0) {
+        KLoad.Backgrounds.init(backgrounds, window.globalConfig.backgrounds);
+    }
+
+    KLoad.Music.init(music, window.globalConfig.music.volume);
+
+    KLoad.emit('Ready');
+
+    /**
+     * Start up demo mode.
+     */
+    function demoMode() {
+        KLoad.data.demoMode = true;
+
+        SetFilesNeeded(Math.floor(Math.random() * 150) + 75);
+        GameDetails('gmodload', window.location.href, 'gm_construct', 24, '76561197960287930', 'sandbox', Math.floor(Math.random() * 100) + 1, 'en', 'Sandbox');
+
+        demoInterval = setInterval(function () {
+            if (KLoad.data.files.downloaded >= KLoad.data.files.needed) {
+                KLoad.data.files.downloaded = 0;
+            }
+
+            DownloadingFile('example/folder/file-' + str_random_v2() + '.ext');
+        }, 125);
+    }
+
+    /**
+     * If we're not in game, demo the loading screen.
+     */
+    if (!KLoad.isGmod) {
+        demoMode();
+    }
+</script>
+
+
+</body>
+</html>
