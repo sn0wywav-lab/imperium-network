@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; script-src https://cdnjs.cloudflare.com 'sha256-gnK8EbH/bpensVZh9DUlA03v1USkskWwBQzw/Ib2e+g='; connect-src 'none'; frame-src https://discord.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; script-src https://cdnjs.cloudflare.com 'sha256-gnK8EbH/bpensVZh9DUlA03v1USkskWwBQzw/Ib2e+g='; connect-src 'none'; frame-src https://discord.com">
 <title>Imperium Network</title>
 <meta name="description" content="Imperium Network: a Garry's Mod Sandbox PvP and build server, rebuilt to play like Emperor Network and Meridian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,7 @@ main { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; 
 .perks { margin: 0; padding-left: 22px; display: grid; gap: 6px; color: #00e5e5; font-family: var(--ui); font-weight: 600; list-style: "➤  "; }
 .ranks .card h3 { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: .03em; }
 .ranks .price { font-family: var(--ui); font-weight: 700; font-size: 13px; color: var(--muted); }
+.ranks .pts { font-family: var(--ui); font-weight: 700; font-size: 15px; color: #f2c230; }
 .r-silver { color: #c0c0c0; } .r-gold { color: #ffd700; } .r-diamond { color: #78e6ff; } .r-imperium { color: #a020f0; } .r-founder { color: #f05c14; }
 footer { text-align: center; color: var(--muted); font-size: 12.5px; display: flex; flex-direction: column; gap: 6px; }
 footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; font-family: var(--ui); }
@@ -245,6 +246,7 @@ footer a:hover { color: var(--text); }
 	<section class="wide donate">
 		<p class="lead"><span class="star">[&#10033;]</span> Buying a rank supports the server and rewards you!</p>
 		<ul class="perks">
+			<li>Free Pointshop points with every rank: 100,000 to 2,500,000!</li>
 			<li>Buildmode &amp; Fly!</li>
 			<li>Donor Exclusive Commands</li>
 			<li>A custom chat tag (set by staff), PAC3 and E2</li>
@@ -253,11 +255,11 @@ footer a:hover { color: var(--text); }
 		</ul>
 	</section>
 	<section class="cards ranks">
-		<article class="card"><h3 class="r-silver">Silver</h3><p>Build mode and fly, !speed and !jumppower, double limits, PAC3, E2, physgun reload, a custom chat tag (set by staff) and the rank-only shop items.</p><span class="price">$5</span><a class="go" href="https://imperium-store.tebex.store/package/7819459" target="_blank" rel="noopener">Buy Silver</a></article>
-		<article class="card"><h3 class="r-gold">Gold</h3><p>Everything in Silver, plus the M9K Donator weapons in the Q menu (nerve gas, nitro, proximity mine, sticky grenade, suicide bomb).</p><span class="price">$10</span><a class="go" href="https://imperium-store.tebex.store/package/7819491" target="_blank" rel="noopener">Buy Gold</a></article>
-		<article class="card"><h3 class="r-diamond">Diamond</h3><p>Everything in Gold, plus the Diamond weapons: M4 Guitar, TMP Dragon, Bowcaster and Bolter Minigun.</p><span class="price">$20</span><a class="go" href="https://imperium-store.tebex.store/package/7819493" target="_blank" rel="noopener">Buy Diamond</a></article>
-		<article class="card"><h3 class="r-imperium">Imperium</h3><p>The top rank. Everything in Diamond, plus the Imperium weapons (Golden L96, Golden AK, M4A1 Beast) and !hp.</p><span class="price">$40</span><a class="go" href="https://imperium-store.tebex.store/package/7819495" target="_blank" rel="noopener">Buy Imperium</a></article>
-		<article class="card"><h3 class="r-founder">Founder</h3><p>Everything in Gold, plus two of the Diamond weapons (TMP Dragon and Bowcaster) and its own Founder tag. Only sold for a limited time to the people who back us early.</p><span class="price">$15 &middot; limited time</span><a class="go" href="https://imperium-store.tebex.store/package/7819497" target="_blank" rel="noopener">Buy Founder</a></article>
+		<article class="card"><h3 class="r-silver">Silver</h3><p>Build mode and fly, !speed and !jumppower, double limits, PAC3, E2, physgun reload, a custom chat tag (set by staff) and the rank-only shop items.</p><span class="pts">+100,000 points</span><span class="price">$5</span><a class="go" href="https://imperium-store.tebex.store/package/7819459" target="_blank" rel="noopener">Buy Silver</a></article>
+		<article class="card"><h3 class="r-gold">Gold</h3><p>Everything in Silver, plus the M9K Donator weapons in the Q menu (nerve gas, nitro, proximity mine, sticky grenade, suicide bomb).</p><span class="pts">+350,000 points</span><span class="price">$10</span><a class="go" href="https://imperium-store.tebex.store/package/7819491" target="_blank" rel="noopener">Buy Gold</a></article>
+		<article class="card"><h3 class="r-diamond">Diamond</h3><p>Everything in Gold, plus the Diamond weapons: M4 Guitar, TMP Dragon, Bowcaster and Bolter Minigun.</p><span class="pts">+1,000,000 points</span><span class="price">$20</span><a class="go" href="https://imperium-store.tebex.store/package/7819493" target="_blank" rel="noopener">Buy Diamond</a></article>
+		<article class="card"><h3 class="r-imperium">Imperium</h3><p>The top rank. Everything in Diamond, plus the Imperium weapons (Golden L96, Golden AK, M4A1 Beast) and !hp.</p><span class="pts">+2,500,000 points</span><span class="price">$40</span><a class="go" href="https://imperium-store.tebex.store/package/7819495" target="_blank" rel="noopener">Buy Imperium</a></article>
+		<article class="card"><h3 class="r-founder">Founder</h3><p>Everything in Gold, plus two of the Diamond weapons (TMP Dragon and Bowcaster) and its own Founder tag. Only sold for a limited time to the people who back us early.</p><span class="pts">+500,000 points</span><span class="price">$15 &middot; limited time</span><a class="go" href="https://imperium-store.tebex.store/package/7819497" target="_blank" rel="noopener">Buy Founder</a></article>
 		<article class="card"><h3>Questions?</h3><p>Ranks are delivered in game automatically after payment (join the server if you were offline). Problems? Ask in our Discord.</p><a class="go" href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Ask on Discord</a></article>
 	</section>
 
