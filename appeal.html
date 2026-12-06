@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; script-src 'sha256-3APnjXEFhzf2y8X+zlARs5ytYb0PBoD+hSwKbLAewPc='; connect-src https://docs.google.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ban Appeals - Imperium Network</title>
+<meta name="description" content="Appeal a ban on Imperium Network, a Garry's Mod Sandbox PvP and build server.">
+<meta name="theme-color" content="#131515">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* Imperium Network ban appeal: the same look and build as the staff application page (staff.html).
+   The form on this page sends its answers straight to the Google Form built by staff/ban_appeal_setup.gs.
+   The script at the bottom is allowed by its hash in the Content-Security-Policy line above: after ANY change to the
+   script run  python -I tools/site_csp_hash.py website/appeal.html --write  or the page stops working. */
+:root {
+	--bg: #202225; --bar: #131515; --card: #2c2f33; --line: #3d4147;
+	--text: #fefefe; --soft: #dcdde0; --muted: #9a9ca0; --head: #c7c7c7; --accent: #e3232c;
+	--display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+	--ui: "Open Sans", "Segoe UI", Arial, sans-serif;
+	--body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.bar { background: var(--bar); position: sticky; top: 0; z-index: 10; }
+.bar-in { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px 20px; flex-wrap: wrap; }
+.logo { width: 46px; height: 46px; background: var(--card); display: grid; place-items: center; flex: none; }
+.logo svg { width: 34px; height: 34px; }
+.menu { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--ui); font-weight: 600; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--muted); }
+.menu a:hover, .menu a[aria-current] { color: var(--text); }
+
+.hero { max-width: 1000px; margin: 0 auto; padding: 44px 20px 6px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 6vw, 54px); line-height: 1; letter-spacing: .02em; margin: 0; }
+.hero h1 b { font-weight: 400; color: var(--accent); }
+.facts { margin: 8px 0 0; color: var(--muted); font-family: var(--ui); font-size: 14px; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 26px 20px 70px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+.side { display: grid; gap: 24px; }
+.box { background: var(--card); border-radius: 3px; padding: 18px 20px 20px; }
+.box h2 { font-family: var(--display); font-weight: 400; font-size: 23px; letter-spacing: .04em; color: var(--head); margin: 0 0 10px; }
+.reqs, .steps-how { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--soft); font-size: 14px; }
+.reqs li::marker, .steps-how li::marker { color: var(--accent); font-family: var(--ui); font-weight: 700; }
+.reqs b { color: var(--text); }
+.small { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+
+.app { background: var(--card); border-radius: 3px; scroll-margin-top: 80px; }
+.app-head[hidden] { display: none; }
+.stepper { display: flex; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.stepper li { flex: 1; text-align: center; padding: 14px 6px 12px; font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.stepper li::before { content: attr(data-n) ". "; }
+.stepper li.done { color: var(--soft); }
+.stepper li.on { color: var(--text); border-bottom-color: var(--accent); }
+@media (max-width: 520px) { .stepper li span { display: none; } .stepper li::before { content: attr(data-n); } }
+
+form { margin: 0; }
+form[hidden] { display: none; }
+fieldset { border: 0; margin: 0; padding: 24px 24px 4px; min-width: 0; }
+fieldset[hidden] { display: none; }
+legend { float: left; width: 100%; padding: 0; margin: 0; font-family: var(--display); font-size: 26px; letter-spacing: .03em; color: var(--head); line-height: 1; }
+.lede { clear: both; margin: 0 0 18px; padding-top: 6px; color: var(--muted); font-size: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: end; }
+@media (max-width: 620px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.f { margin: 0 0 18px; }
+.f > label, .f > .lab { display: block; font-family: var(--ui); font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+.req { color: var(--accent); margin-left: 2px; }
+.opt { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+.hint { display: block; color: var(--muted); font-size: 13px; margin: -2px 0 8px; }
+.hint a { color: var(--soft); }
+input[type=text], textarea {
+	width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; font: inherit; font-size: 15px; }
+textarea { min-height: 130px; resize: vertical; line-height: 1.5; display: block; }
+input::placeholder, textarea::placeholder { color: #6d7177; }
+input:focus, textarea:focus { outline: none; border-color: var(--muted); }
+.bad input, .bad textarea { border-color: var(--accent); }
+.err { display: none; color: #ff7b81; font-size: 13px; margin-top: 6px; }
+.bad .err { display: block; }
+.count { float: right; color: var(--muted); font-size: 12px; margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+.ticks { display: grid; gap: 12px; }
+.ticks label { position: relative; display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; cursor: pointer; color: var(--soft); }
+.ticks input { position: absolute; opacity: 0; }
+.ticks i { width: 20px; height: 20px; border-radius: 2px; border: 2px solid var(--muted); display: grid; place-items: center; margin-top: 2px; }
+.ticks i::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.ticks input:checked ~ i { background: var(--accent); border-color: var(--accent); }
+.ticks input:checked ~ i::after { opacity: 1; }
+.ticks input:focus-visible ~ i { outline: 2px solid var(--text); outline-offset: 2px; }
+.ticks label.checked { color: var(--text); }
+
+.summary { margin: 0 0 20px; padding: 12px 14px; border-radius: 3px; background: var(--bg); display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; }
+.summary dt { color: var(--muted); } .summary dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+.nav { display: flex; align-items: center; gap: 12px; padding: 16px 24px 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.btn { font-family: var(--ui); font-weight: 700; font-size: 15px; border-radius: 3px; padding: 10px 22px; cursor: pointer; border: 1px solid transparent; }
+.btn.go { background: var(--accent); color: #fff; margin-left: auto; }
+.btn.go:hover { background: #c81e26; }
+.btn.back { background: transparent; color: var(--soft); border-color: var(--line); }
+.btn.back:hover { color: var(--text); border-color: var(--muted); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn[hidden] { display: none; }
+.saved { color: var(--muted); font-size: 12.5px; }
+.alert { margin: 0 24px 18px; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--accent); color: #ffb3b6; font-size: 14px; }
+.alert[hidden] { display: none; }
+.note { margin: 20px 24px 0; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--soft); font-size: 14px; }
+.note[hidden] { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.done-panel { padding: 40px 28px; text-align: center; }
+.done-panel[hidden] { display: none; }
+.done-panel h2 { font-family: var(--display); font-weight: 400; font-size: 34px; letter-spacing: .03em; color: var(--head); margin: 0 0 8px; }
+.done-panel p { margin: 0 auto 10px; max-width: 460px; color: var(--soft); }
+.done-panel .btn { display: inline-block; text-decoration: none; margin: 12px 0 0; }
+
+footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 20px 40px; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+	<div class="bar-in">
+		<a class="logo" href="./" aria-label="Imperium Network home">
+			<svg viewBox="0 0 40 40" aria-hidden="true">
+				<path d="M6 30 L4 12 L13 20 L20 7 L27 20 L36 12 L34 30 Z" fill="#e3232c"/>
+				<rect x="6" y="31" width="28" height="4" fill="#fefefe"/>
+				<circle cx="20" cy="22" r="2.6" fill="#fefefe"/>
+			</svg>
+		</a>
+		<nav class="menu" aria-label="Site">
+			<a href="./">Home</a>
+			<a href="./#rules">Rules</a>
+			<a href="staff.html">Staff Apps</a>
+			<a href="appeal.html" aria-current="page">Ban Appeals</a>
+			<a href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Discord</a>
+			<a href="https://steamcommunity.com/groups/ImperiumNetworkIMN" target="_blank" rel="noopener">Steam Group</a>
+		</nav>
+	</div>
+</header>
+
+<section class="hero">
+	<h1>Appeal a <b>ban</b></h1>
+	<p class="facts">Takes about 5 minutes &middot; staff read every appeal &middot; you hear back on Discord</p>
+</section>
+
+<div class="wrap">
+	<aside class="side">
+		<section class="box">
+			<h2>Before you appeal</h2>
+			<ul class="reqs">
+				<li><b>One appeal per ban.</b> Sending the same appeal again does not make it faster.</li>
+				<li>Have your <b>Steam ID</b> ready. You can look it up at <a href="https://steamid.io" target="_blank" rel="noopener">steamid.io</a>.</li>
+				<li>Tell us what happened in your own words, and be honest.</li>
+				<li>Please don't ask staff about your appeal.</li>
+			</ul>
+		</section>
+		<section class="box">
+			<h2>How it works</h2>
+			<ol class="steps-how">
+				<li>Fill in the appeal on this page.</li>
+				<li>Staff read it and look at what happened.</li>
+				<li>You hear back on Discord.</li>
+			</ol>
+			<p class="small">We reply on Discord, so make sure you are in our <a href="https://discord.gg/tqqPjR2Prx" target="_blank" rel="noopener">Discord server</a>.</p>
+		</section>
+	</aside>
+
+	<main class="app" id="app">
+		<div class="app-head" id="head">
+			<ol class="stepper" id="stepper" aria-label="Progress">
+				<li data-n="1" class="on"><span>About you</span></li>
+				<li data-n="2"><span>Your ban</span></li>
+				<li data-n="3"><span>Confirm</span></li>
+			</ol>
+		</div>
+
+		<div class="note" id="sentNote" role="status" hidden>You sent an appeal from this device on <b id="sentWhen"></b>. It is one appeal per ban: sending it again does not make it faster.</div>
+
+		<noscript><div class="note">This form needs JavaScript. You can use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiTabF_p0yBNm-A0kHZyS1NQuK-oms1MySMCduS6V3S1CLDw/viewform" target="_blank" rel="noopener">plain version</a> instead.</div></noscript>
+
+		<form id="form" novalidate autocomplete="off">
+			<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+			<fieldset data-step="0">
+				<legend>About you</legend>
+				<p class="lede">So we can find your ban.</p>
+				<div class="f"><label for="steamid">What is your Steam ID? <span class="req">*</span></label>
+					<span class="hint">Your 17-digit SteamID64 (it starts with 7656119) or STEAM_0:x:y. Find it at <a href="https://steamid.io" target="_blank" rel="noopener">steamid.io</a>, or paste a profile link that ends in /profiles/7656...</span>
+					<input type="text" id="steamid" data-entry="783088739" required maxlength="120" placeholder="7656119... or STEAM_0:1:12345" spellcheck="false" autocapitalize="off"><div class="err">That is not a Steam ID. Use the 17-digit number (7656119...) or STEAM_0:x:y from steamid.io.</div></div>
+				<div class="grid2">
+					<div class="f"><label for="ingame">What is your in-game name? <span class="req">*</span></label>
+						<input type="text" id="ingame" data-entry="1838228825" required maxlength="80"><div class="err">Enter the name you use on the server.</div></div>
+					<div class="f"><label for="discord">What is your Discord name? <span class="req">*</span></label>
+						<input type="text" id="discord" data-entry="899723290" required maxlength="80" placeholder="your username, not display name"><div class="err">Enter your Discord username.</div></div>
+				</div>
+			</fieldset>
+
+			<fieldset data-step="1" hidden>
+				<legend>Your ban</legend>
+				<p class="lede">Tell us what happened. Staff read every appeal.</p>
+				<div class="f"><label for="bannedby">Staff member who banned you <span class="opt">optional</span></label>
+					<span class="hint">Leave it empty if you don't know.</span>
+					<input type="text" id="bannedby" data-entry="1563072922" maxlength="80"></div>
+				<div class="f"><label for="why">Why were you banned? <span class="req">*</span></label>
+					<span class="hint">What the ban message said, or what happened as far as you know.</span>
+					<textarea id="why" data-entry="734385047" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+				<div class="f"><label for="unban">Why should you be unbanned? <span class="req">*</span></label>
+					<textarea id="unban" data-entry="981311537" required maxlength="1500"></textarea><span class="count"></span><div class="err">Please answer this one.</div></div>
+			</fieldset>
+
+			<fieldset data-step="2" hidden>
+				<legend>Confirm and send</legend>
+				<p class="lede">Check who you're appealing as, then tick both boxes.</p>
+				<dl class="summary" id="summary"></dl>
+				<div class="f" id="ticksF">
+					<div class="ticks">
+						<label><input type="checkbox"><i></i><span>What I wrote in this appeal is true</span></label>
+						<label><input type="checkbox"><i></i><span>I understand it is one appeal per ban, and that I should not ask staff about my appeal</span></label>
+					</div>
+					<div class="err">Both are required to send your appeal.</div>
+				</div>
+				<p class="small" style="margin:0 0 6px">Your answers are seen only by the Imperium Network owner and staff, and are used only to review this appeal.</p>
+			</fieldset>
+
+			<div class="alert" id="alert" role="alert" hidden></div>
+			<div class="nav">
+				<button type="button" class="btn back" id="back" hidden>Back</button>
+				<span class="saved" id="saved" aria-live="polite"></span>
+				<button type="button" class="btn go" id="next">Next</button>
+			</div>
+		</form>
+
+		<section class="done-panel" id="done" hidden tabindex="-1">
+			<h2>Appeal sent</h2>
+			<p>Thanks, <b id="doneName"></b>. Your appeal is with the staff team.</p>
+			<p>Staff read every appeal and you'll hear back on Discord. Please send only one appeal per ban and don't ask staff about it.</p>
+			<a class="btn back" href="./">Back to the home page</a>
+		</section>
+	</main>
+</div>
+
+<footer>
+	<p>Imperium Network &middot; <a href="./">Home</a> &middot; Form not working? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiTabF_p0yBNm-A0kHZyS1NQuK-oms1MySMCduS6V3S1CLDw/viewform" target="_blank" rel="noopener">Use the plain version</a></p>
+</footer>
+
+<script>
+(function () {
+	'use strict';
+	// The Google Form built by staff/ban_appeal_setup.gs. Each input's data-entry is that question's id in the form.
+	var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeiTabF_p0yBNm-A0kHZyS1NQuK-oms1MySMCduS6V3S1CLDw/formResponse';
+	var DRAFT_KEY = 'imn-ban-appeal-draft-v1', SENT_KEY = 'imn-ban-appeal-sent-v1';
+	// the same check the Google script runs on every appeal (staff/ban_appeal_setup.gs, APPEAL_STEAM_RE)
+	var STEAM_RE = /^(7656119[0-9]{10}|STEAM_[0-5]:[01]:[0-9]{1,10})$/;
+	var TEXT = 'input[type=text], textarea';
+
+	var $ = function (id) { return document.getElementById(id); };
+	var form = $('form'), sets = Array.prototype.slice.call(form.querySelectorAll('fieldset')), step = 0;
+	var started = Date.now();
+
+	function fieldBox(el) { return el.closest('.f'); }
+	function setBad(box, bad) { if (box) box.classList.toggle('bad', !!bad); }
+
+	// Players paste all sorts of things for a Steam ID: a /profiles/ link, [U:1:123], steam_0:1:23 in lower case.
+	// This turns those into one of the two forms the appeal accepts; anything else comes back as typed.
+	function tidySteam(v) {
+		v = v.trim();
+		var m = /steamcommunity\.com\/profiles\/(7656119[0-9]{10})(?![0-9])/i.exec(v);
+		if (m) return m[1];
+		m = /^\[?U:1:([0-9]{1,10})\]?$/i.exec(v);
+		if (m && typeof BigInt === 'function') return (BigInt('76561197960265728') + BigInt(m[1])).toString();
+		if (/^steam_[0-5]:[01]:[0-9]{1,10}$/i.test(v)) return v.toUpperCase();
+		return v;
+	}
+	function valueOf(el) { return el.id === 'steamid' ? tidySteam(el.value) : el.value.trim(); }
+
+	function checkInput(el) {
+		var v = valueOf(el), ok = true;
+		if (el.required && !v) ok = false;
+		if (ok && el.id === 'steamid' && !STEAM_RE.test(v)) ok = false;
+		setBad(fieldBox(el), !ok);
+		el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+		return ok;
+	}
+	function ticksOk() {
+		var all = form.querySelectorAll('.ticks input'), on = form.querySelectorAll('.ticks input:checked');
+		return on.length === all.length;
+	}
+	function validate(i) {
+		var ok = true, first = null;
+		sets[i].querySelectorAll(TEXT).forEach(function (el) {
+			if (el.id === 'steamid') el.value = tidySteam(el.value);
+			if (!checkInput(el)) { ok = false; first = first || el; }
+		});
+		if (i === sets.length - 1) {
+			var good = ticksOk(); setBad($('ticksF'), !good);
+			if (!good) { ok = false; first = first || form.querySelector('.ticks input:not(:checked)'); }
+		}
+		if (first) { first.focus({ preventScroll: true }); (fieldBox(first) || first).scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+		return ok;
+	}
+
+	function show(i, quiet) {
+		step = i;
+		sets.forEach(function (fs, k) { fs.hidden = k !== i; });
+		Array.prototype.forEach.call($('stepper').children, function (li, k) {
+			li.classList.toggle('on', k === i); li.classList.toggle('done', k < i);
+			if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+		});
+		$('back').hidden = i === 0;
+		$('next').textContent = i === sets.length - 1 ? 'Send appeal' : 'Next';
+		$('alert').hidden = true;
+		if (i === sets.length - 1) fillSummary();
+		if (!quiet) $('app').scrollIntoView({ block: 'start', behavior: 'smooth' });
+	}
+	function fillSummary() {
+		var rows = [['Steam ID', valueOf($('steamid'))], ['In-game name', valueOf($('ingame'))], ['Discord', valueOf($('discord'))], ['Banned by', valueOf($('bannedby'))]];
+		var dl = $('summary'); dl.textContent = '';
+		rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1] || '-'; dl.appendChild(dt); dl.appendChild(dd); });
+	}
+
+	// small helpers: live counters, tidy errors as you type, tidy the Steam ID when you leave the box, remember a draft
+	form.querySelectorAll('textarea').forEach(function (t) {
+		var c = t.parentNode.querySelector('.count');
+		var upd = function () { if (c) c.textContent = t.value.length + ' / ' + t.maxLength; };
+		t.addEventListener('input', upd); upd();
+	});
+	form.addEventListener('input', function (e) {
+		var el = e.target, box = fieldBox(el);
+		if (box && box.classList.contains('bad') && el.matches(TEXT)) checkInput(el);
+		saveDraft();
+	});
+	form.addEventListener('change', function (e) {
+		var el = e.target;
+		if (el.type === 'checkbox') { el.closest('label').classList.toggle('checked', el.checked); if (ticksOk()) setBad($('ticksF'), false); }
+	});
+	$('steamid').addEventListener('blur', function () {
+		var t = tidySteam(this.value);
+		if (t !== this.value) { this.value = t; saveDraft(); }
+		if (t) checkInput(this);
+	});
+
+	var saveTimer;
+	function saveDraft() {
+		clearTimeout(saveTimer);
+		saveTimer = setTimeout(function () {
+			try {
+				var d = {};
+				form.querySelectorAll('input[type=text][id], textarea[id]').forEach(function (el) { if (el.id !== 'website') d[el.id] = el.value; });
+				localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+				$('saved').textContent = 'Draft saved on this device';
+			} catch (err) { /* private mode: no draft, the form still works */ }
+		}, 500);
+	}
+	function loadDraft() {
+		try {
+			var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if (!d) return;
+			var any = false;
+			Object.keys(d).forEach(function (k) {
+				var el = $(k);
+				if (el && k !== 'website' && el.matches(TEXT) && typeof d[k] === 'string' && d[k]) { el.value = d[k].slice(0, el.maxLength > 0 ? el.maxLength : 2000); any = true; }
+			});
+			form.querySelectorAll('textarea').forEach(function (t) { t.dispatchEvent(new Event('input', { bubbles: false })); });
+			if (any) $('saved').textContent = 'Picked up your saved draft';
+		} catch (err) { }
+	}
+	// one appeal per ban: remind someone who already sent one from this device in the last two weeks (nothing is blocked)
+	function showSentNote() {
+		try {
+			var s = JSON.parse(localStorage.getItem(SENT_KEY) || 'null'), t = s && Number(s.t);
+			if (!t || !isFinite(t) || Date.now() - t > 14 * 86400000 || t > Date.now() + 60000) return;
+			$('sentWhen').textContent = new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+			$('sentNote').hidden = false;
+		} catch (err) { }
+	}
+
+	function collect() {
+		var p = new URLSearchParams();
+		form.querySelectorAll('[data-entry]').forEach(function (el) {
+			var v = valueOf(el); if (!v) return;
+			p.append('entry.' + el.dataset.entry, v);
+		});
+		p.append('fvv', '1'); p.append('pageHistory', '0');
+		return p;
+	}
+	function finish(real) {
+		try { localStorage.removeItem(DRAFT_KEY); if (real) localStorage.setItem(SENT_KEY, JSON.stringify({ t: Date.now() })); } catch (err) { }
+		$('doneName').textContent = valueOf($('ingame'));
+		form.hidden = true; $('head').hidden = true; $('sentNote').hidden = true; $('done').hidden = false;
+		$('done').focus({ preventScroll: true }); $('app').scrollIntoView({ block: 'start', behavior: 'smooth' });
+	}
+	function send() {
+		var btn = $('next'); btn.disabled = true; btn.textContent = 'Sending…';
+		// the hidden field is filled in: a bot. It sees the same result and nothing is sent
+		if ($('website').value) { setTimeout(function () { finish(false); }, 900); return; }
+		// a person never gets here this fast, but a real appeal is never thrown away: a very quick send only waits a moment
+		var wait = Math.max(0, 4000 - (Date.now() - started));
+		setTimeout(function () {
+			fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: collect() }).then(function () { finish(true); }).catch(function () {
+				btn.disabled = false; btn.textContent = 'Send appeal';
+				var a = $('alert'); a.hidden = false;
+				a.textContent = 'That did not send. Check your internet connection and press Send again. Your answers are still here.';
+			});
+		}, wait);
+	}
+
+	$('next').addEventListener('click', function () {
+		if (!validate(step)) return;
+		if (step < sets.length - 1) show(step + 1); else send();
+	});
+	$('back').addEventListener('click', function () { if (step > 0) show(step - 1); });
+	form.addEventListener('submit', function (e) { e.preventDefault(); });
+	form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); $('next').click(); } });
+
+	loadDraft();
+	showSentNote();
+	show(0, true);
+})();
+</script>
+</body>
+</html>
