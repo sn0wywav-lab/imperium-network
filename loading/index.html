@@ -177,6 +177,20 @@
         -webkit-animation-delay: 2s;
     }
 
+    #first-join {
+        margin: 28px auto 0;
+        max-width: 720px;
+        padding: 14px 22px;
+        background-color: rgba(0, 0, 0, 0.55);
+        border-left: 4px solid #f2c230;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 1.05rem;
+        line-height: 1.45;
+    }
+    #first-join p { margin: 4px 0; }
+    #first-join .fj-title { color: #f2c230; font-weight: 700; font-size: 1.25rem; }
+
     .messages {
         opacity: 1;
         -webkit-transition: opacity 1s ease;
@@ -372,6 +386,11 @@
             <div class="loading-bar"></div>
         </div>
         <p class="messages"></p>
+        <div id="first-join">
+            <p class="fj-title">First time joining?</p>
+            <p>Your game is downloading the server's content: about 10 GB, <b>only the first time</b>. It can take from 10 minutes to over an hour, depending on your internet.</p>
+            <p><b>Please keep this screen open: it is not stuck.</b> After this, joining only takes a few minutes.</p>
+        </div>
     </div>
 
     <div id="music-block" class="fixed bottom left music-container hide">
